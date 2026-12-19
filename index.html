@@ -5,99 +5,119 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>توصيل الخلايا</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Tajawal', sans-serif;
+        :root {
+            --bg-color: #1e293b;
+            --text-color: #ffffff;
+            --accent-color: #fdbf24;
+            --primary-purple: #4c1d95;
+            --secondary-purple: #6d28d9;
         }
+
         body {
-            background-color: #1e293b;
-            color: #ffffff;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
             padding: 20px;
-
         }
+
         h1 {
             margin-bottom: 20px;
-            color: #fbbf24;
+            color: var(--accent-color);
         }
+
         #name-screen, #game-screen {
             width: 100%;
-            max-width: 600px;
+            max-width: 400px;
             text-align: center;
         }
+
+        #game-screen {
+            display: none;
+        }
+
         #name-screen div, #name-screen button {
+            display: block;
             width: 100%;
             padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            border: none;
-        }
-        #name-screen button {
-            background-color: #0d9488;
+            margin: 10px 0;
+            background-color: var(--primary-purple);
             color: white;
+            border: none;
+            border-radius: 8px;
             cursor: pointer;
+            text-align: center;
+            font-size: 16px;
         }
-        .hex-grid {
-            display: grid;
-            gap: 5px;
-            margin: 20px auto;
-            max-width: 400px;
+
+        #name-screen button:hover {
+            background-color: var(--secondary-purple);
         }
-        .hex {
-            width: 50px;
-            height: 57px;
-            background-color: #334155;
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+
+        #grid {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .hex {
+            background-color: var(--primary-purple);
+            padding: 15px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
+            border: 1px solid var(--secondary-purple);
+            transition: background-color 0.3s;
+        }
+
+        .hex:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
         }
     </style>
 </head>
 <body>
-    <h1>توصيل الخلايا</h1>
+
     <div id="name-screen">
-        <h3>اختر اسمك للبدء:</h3>
-        <select id="player-select">
-            <option value="عبدالمجيد">عبدالمجيد</option>
-            <option value="لؤي">لؤي</option>
-            <option value="ريان">ريان</option>
-            <option value="مشعل">مشعل</option>
-            <option value="أحمد">أحمد</option>
-            <option value="مريم">مريم</option>
-            <option value="درر">درر</option>
-            <option value="أميرة">أميرة</option>
-        </select>
-        <button onclick="startGame()">البحث عن منافس</button>
+        <h1>توصيل الخلايا</h1>
+        <p>اختر اسمك للبدء:</p>
+        <div>عبدالمجيد</div>
+        <div>لؤي</div>
+        <div>ريان</div>
+        <div>مشعل</div>
+        <div>أحمد</div>
+        <div>مريم</div>
+        <div>درر</div>
+        <div>أميرة</div>
+        <button id="search-btn">البحث عن منافس</button>
     </div>
-    <div id="game-screen" style="display:none;">
-        <p id="status">اختر خانة للإجابة</p>
-        <div class="hex-grid" id="grid"></div>
+
+    <div id="game-screen">
+        <h2>توصيل الخلايا</h2>
+        <p>اختر خانة للإجابة</p>
+        <div id="grid"></div>
     </div>
+
     <script>
-        let playerName = "";
-        function startGame() {
-            playerName = document.getElementById("player-select").value;
-            document.getElementById("name-screen").style.display = "none";
-            document.getElementById("game-screen").style.display = "block";
+        document.getElementById('search-btn').addEventListener('click', function() {
+            document.getElementById('name-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
             createGrid();
-        }
+        });
+
         function createGrid() {
-            const grid = document.getElementById("grid");
-            const letters = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن'];
-            letters.forEach((l, i) => {
-                const hex = document.createElement("div");
-                hex.className = "hex";
-                hex.textContent = l;
-                hex.onclick = () => alert("سؤال من بنك الأسئلة: ما عاصمة سويسرا؟");
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            const letters = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش'];
+            letters.forEach((letter) => {
+                const hex = document.createElement('div');
+                hex.className = 'hex';
+                hex.textContent = letter;
+                hex.style.clipPath = 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)';
                 grid.appendChild(hex);
             });
         }
