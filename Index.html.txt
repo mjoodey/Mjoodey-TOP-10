@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توصيل الخلايا</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+        body {
+            background-color: #1e293b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+        #name-screen, #game-screen {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        #name-screen div, #name-screen button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+        #name-screen button {
+            background-color: #0d9488;
+            color: white;
+            cursor: pointer;
+        }
+        .hex-grid {
+            display: grid;
+            gap: 5px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+        .hex {
+            width: 50px;
+            height: 57px;
+            background-color: #334155;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>توصيل الخلايا</h1>
+    <div id="name-screen">
+        <h3>اختر اسمك للبدء:</h3>
+        <select id="player-select">
+            <option value="عبدالمجيد">عبدالمجيد</option>
+            <option value="لؤي">لؤي</option>
+            <option value="ريان">ريان</option>
+            <option value="مشعل">مشعل</option>
+            <option value="أحمد">أحمد</option>
+            <option value="مريم">مريم</option>
+            <option value="درر">درر</option>
+            <option value="أميرة">أميرة</option>
+        </select>
+        <button onclick="startGame()">البحث عن منافس</button>
+    </div>
+    <div id="game-screen" style="display:none;">
+        <p id="status">اختر خانة للإجابة</p>
+        <div class="hex-grid" id="grid"></div>
+    </div>
+    <script>
+        let playerName = "";
+        function startGame() {
+            playerName = document.getElementById("player-select").value;
+            document.getElementById("name-screen").style.display = "none";
+            document.getElementById("game-screen").style.display = "block";
+            createGrid();
+        }
+        function createGrid() {
+            const grid = document.getElementById("grid");
+            const letters = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن'];
+            letters.forEach((l, i) => {
+                const hex = document.createElement("div");
+                hex.className = "hex";
+                hex.textContent = l;
+                hex.onclick = () => alert("سؤال من بنك الأسئلة: ما عاصمة سويسرا؟");
+                grid.appendChild(hex);
+            });
+        }
+    </script>
+</body>
+</html>
