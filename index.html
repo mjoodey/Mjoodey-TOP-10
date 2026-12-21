@@ -1403,6 +1403,149 @@
       filter: brightness(1.06);
     }
 
+    .player-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .avatar-speech {
+      display: none;
+      position: relative;
+      padding: 6px 12px;
+      border-radius: 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--blue);
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+      word-break: break-word;
+      align-self: flex-start;
+      animation: popBubble 0.25s ease;
+    }
+
+    .avatar-speech::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      right: 22px;
+      width: 11px;
+      height: 11px;
+      background: var(--surface);
+      border-top: 2px solid var(--blue);
+      border-right: 2px solid var(--blue);
+      transform: rotate(-45deg);
+    }
+
+    .avatar-speech.red {
+      border-color: var(--red);
+      align-self: flex-end;
+      text-align: left;
+    }
+
+    .avatar-speech.red::before {
+      right: auto;
+      left: 22px;
+      border-color: var(--red);
+    }
+
+    .avatar-speech.visible {
+      display: inline-block;
+    }
+
+    @keyframes popBubble {
+      from { opacity: 0; transform: translateY(-6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 15-Second Question Timer */
+    .q-timer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .q-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .q-timer-pill.warn {
+      background: var(--gold-soft);
+      color: #B45309;
+    }
+
+    body.dark .q-timer-pill.warn {
+      color: var(--gold);
+    }
+
+    .q-timer-pill.danger {
+      background: var(--red-soft);
+      color: var(--red);
+      animation: timerPulse 0.6s ease infinite alternate;
+    }
+
+    @keyframes timerPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    .q-timer-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .q-timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--gold));
+      transition: width 0.2s linear, background 0.2s ease;
+    }
+
+    .q-timer-fill.warn {
+      background: linear-gradient(90deg, #F59E0B, #FBBF24);
+    }
+
+    .q-timer-fill.danger {
+      background: linear-gradient(90deg, var(--red), #F87171);
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 75;
+      display: none;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -1650,16 +1793,19 @@
     <section class="screen" id="screenGame">
       <!-- Top VS Header -->
       <div class="card vs-header">
-        <div class="player-card blue" id="bluePlayerCard">
-          <img id="blueAvatar" src="" alt="الفريق الأزرق" />
-          <div class="player-meta">
-            <div class="player-name-row">
-              <h3 id="blueName">الأزرق</h3>
-              <span class="turn-dot">دوره الآن</span>
+        <div class="player-slot">
+          <div class="player-card blue" id="bluePlayerCard">
+            <img id="blueAvatar" src="" alt="الفريق الأزرق" />
+            <div class="player-meta">
+              <div class="player-name-row">
+                <h3 id="blueName">الأزرق</h3>
+                <span class="turn-dot">دوره الآن</span>
+              </div>
+              <div class="team-dir"><strong>الأزرق</strong> • فوق ↕ تحت</div>
             </div>
-            <div class="team-dir"><strong>الأزرق</strong> • فوق ↕ تحت</div>
+            <div class="score-pill" id="blueScore">0</div>
           </div>
-          <div class="score-pill" id="blueScore">0</div>
+          <div class="avatar-speech blue" id="blueSpeech"></div>
         </div>
 
         <div class="vs-center">
@@ -1670,16 +1816,19 @@
           </div>
         </div>
 
-        <div class="player-card red" id="redPlayerCard">
-          <img id="redAvatar" src="" alt="الفريق الأحمر" />
-          <div class="player-meta">
-            <div class="player-name-row">
-              <h3 id="redName">الأحمر</h3>
-              <span class="turn-dot">دوره الآن</span>
+        <div class="player-slot">
+          <div class="player-card red" id="redPlayerCard">
+            <img id="redAvatar" src="" alt="الفريق الأحمر" />
+            <div class="player-meta">
+              <div class="player-name-row">
+                <h3 id="redName">الأحمر</h3>
+                <span class="turn-dot">دوره الآن</span>
+              </div>
+              <div class="team-dir"><strong>الأحمر</strong> • يمين ↔ يسار</div>
             </div>
-            <div class="team-dir"><strong>الأحمر</strong> • يمين ↔ يسار</div>
+            <div class="score-pill" id="redScore">0</div>
           </div>
-          <div class="score-pill" id="redScore">0</div>
+          <div class="avatar-speech red" id="redSpeech"></div>
         </div>
       </div>
 
@@ -1712,6 +1861,16 @@
             <div class="q-top">
               <span class="q-letter-badge" id="qLetterBadge">حرف أ</span>
               <span class="q-phase-badge" id="qPhaseBadge">4 خيارات</span>
+            </div>
+
+            <div class="q-timer-wrap" id="qTimerWrap">
+              <div class="q-timer-row">
+                <span>الوقت المتبقي</span>
+                <span class="q-timer-pill" id="qTimerPill">⏱️ 15 ث</span>
+              </div>
+              <div class="q-timer-track">
+                <div class="q-timer-fill" id="qTimerFill"></div>
+              </div>
             </div>
 
             <div class="q-responder">
@@ -3426,7 +3585,8 @@
       correct: () => { playTone(523, 0.12, 'sine', 0.14, 0); playTone(659, 0.14, 'sine', 0.14, 0.09); playTone(784, 0.2, 'sine', 0.15, 0.18); },
       wrong: () => { playTone(240, 0.16, 'sawtooth', 0.1, 0); playTone(185, 0.22, 'sawtooth', 0.1, 0.12); },
       match: () => { playTone(440, 0.1, 'triangle', 0.12, 0); playTone(554, 0.12, 'triangle', 0.12, 0.1); playTone(659, 0.18, 'triangle', 0.14, 0.2); },
-      win: () => { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.15, i * 0.11)); }
+      tick: () => playTone(880, 0.05, 'sine', 0.07),
+      win: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 0.26, 'triangle', 0.16, i * 0.1)); }
     };
 
     /* ============================================================
@@ -3452,6 +3612,10 @@
       winPath: [],
       chatMessages: [],
       lastChatCount: 0,
+      speechTimers: { blue: null, red: null },
+      questionTimerInterval: null,
+      lastTickSecond: null,
+      confettiRaf: null,
       pollInterval: null,
       heartbeatInterval: null,
       transitionTimer: null,
@@ -3797,6 +3961,7 @@
       setTimeout(() => {
         state.chatMessages = [];
         state.lastChatCount = 0;
+        clearAvatarSpeeches();
         renderChatMessages();
         applyRoomState(room);
         showScreen('screenGame');
@@ -3882,6 +4047,7 @@
         showWinModal(state.winner);
       } else if (!state.winner) {
         $('winModal').classList.remove('open');
+      stopConfetti();
       }
     }
 
@@ -4114,6 +4280,8 @@
        ============================================================ */
     function startNewGame() {
       clearTimeout(state.transitionTimer);
+      stopQuestionTimer();
+      stopConfetti();
       state.cells = createFreshCells();
       state.turn = 'blue';
       state.activeCellId = null;
@@ -4123,10 +4291,12 @@
       if (state.mode === 'local') {
         state.chatMessages = [];
         state.lastChatCount = 0;
+        clearAvatarSpeeches();
         renderChatMessages();
       }
 
       $('winModal').classList.remove('open');
+      stopConfetti();
       $('blueAvatar').src = state.players.blue.avatarSrc;
       $('blueName').textContent = state.players.blue.name;
       $('redAvatar').src = state.players.red.avatarSrc;
@@ -4169,6 +4339,7 @@
 
       renderBoardSVG();
       renderQuestionPanel();
+      syncQuestionTimer();
     }
 
     function handleCellPick(cellId) {
@@ -4202,6 +4373,7 @@
         responder: state.turn,
         isSteal: false,
         locked: false,
+        deadline: Date.now() + 15000,
         feedback: '',
         feedbackType: ''
       };
@@ -4274,6 +4446,7 @@
       if (!chosen || chosen.eliminated) return;
 
       aq.locked = true;
+      stopQuestionTimer();
       const otherTeam = aq.responder === 'blue' ? 'red' : 'blue';
 
       if (chosen.isCorrect) {
@@ -4333,6 +4506,7 @@
             aq.isSteal = true;
             aq.responder = otherTeam;
             aq.locked = false;
+            aq.deadline = Date.now() + 15000;
             aq.feedback = '';
             aq.feedbackType = '';
             updateGameUI();
@@ -4357,10 +4531,193 @@
     }
 
     /* ============================================================
+       15-Second Question Countdown Timer
+       ============================================================ */
+    const QUESTION_DURATION_MS = 15000;
+
+    function stopQuestionTimer() {
+      clearInterval(state.questionTimerInterval);
+      state.questionTimerInterval = null;
+      state.lastTickSecond = null;
+    }
+
+    function syncQuestionTimer() {
+      const aq = state.activeQuestion;
+      if (!aq || aq.locked || state.winner) {
+        stopQuestionTimer();
+        return;
+      }
+      if (!aq.deadline) aq.deadline = Date.now() + QUESTION_DURATION_MS;
+
+      const updateTick = () => {
+        const cur = state.activeQuestion;
+        if (!cur || cur.locked || state.winner) {
+          stopQuestionTimer();
+          return;
+        }
+        const remainingMs = Math.max(0, (cur.deadline || 0) - Date.now());
+        const secs = Math.ceil(remainingMs / 1000);
+        const pct = Math.max(0, Math.min(100, (remainingMs / QUESTION_DURATION_MS) * 100));
+
+        const pill = $('qTimerPill');
+        const fill = $('qTimerFill');
+        if (pill && fill) {
+          pill.textContent = `⏱️ ${secs} ث`;
+          fill.style.width = pct.toFixed(1) + '%';
+          pill.className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 7 ? ' warn' : '');
+          fill.className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 7 ? ' warn' : '');
+        }
+
+        if (secs > 0 && secs <= 5 && state.lastTickSecond !== secs) {
+          state.lastTickSecond = secs;
+          sfx.tick();
+        }
+
+        if (remainingMs <= 0) {
+          stopQuestionTimer();
+          handleQuestionTimeout();
+        }
+      };
+
+      stopQuestionTimer();
+      updateTick();
+      state.questionTimerInterval = setInterval(updateTick, 180);
+    }
+
+    function handleQuestionTimeout() {
+      const aq = state.activeQuestion;
+      if (!aq || aq.locked || state.winner) return;
+      // In online mode, only the active responder's device commits the timeout
+      if (state.mode === 'online' && aq.responder !== state.myTeam) return;
+
+      aq.locked = true;
+      sfx.wrong();
+      const otherTeam = aq.responder === 'blue' ? 'red' : 'blue';
+
+      if (!aq.isSteal) {
+        // Eliminate 1 random wrong option so opponent gets 3 choices instead of 4
+        const wrongOpts = aq.opts.filter(o => !o.isCorrect && !o.eliminated);
+        const toElim = wrongOpts[Math.floor(Math.random() * wrongOpts.length)];
+        aq.feedback = `انتهى الوقت! الفرصة الآن لـ ${state.players[otherTeam].name} بـ 3 خيارات فقط`;
+        aq.feedbackType = 'warn';
+        renderQuestionPanel();
+        pushRoomState();
+
+        state.transitionTimer = setTimeout(() => {
+          if (toElim) toElim.eliminated = true;
+          aq.isSteal = true;
+          aq.responder = otherTeam;
+          aq.locked = false;
+          aq.deadline = Date.now() + QUESTION_DURATION_MS;
+          aq.feedback = '';
+          aq.feedbackType = '';
+          updateGameUI();
+          pushRoomState();
+        }, 1150);
+      } else {
+        aq.feedback = `انتهى الوقت أيضاً! تبقى الخلية مفتوحة، ودور ${state.players[aq.responder].name} لاختيار حرف جديد`;
+        aq.feedbackType = 'bad';
+        renderQuestionPanel();
+        pushRoomState();
+
+        state.transitionTimer = setTimeout(() => {
+          const nextPicker = aq.responder;
+          state.activeCellId = null;
+          state.activeQuestion = null;
+          state.turn = nextPicker;
+          updateGameUI();
+          pushRoomState();
+        }, 1250);
+      }
+    }
+
+    /* ============================================================
+       Victory Confetti Celebration
+       ============================================================ */
+    function stopConfetti() {
+      if (state.confettiRaf) {
+        cancelAnimationFrame(state.confettiRaf);
+        state.confettiRaf = null;
+      }
+      const canvas = $('confettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.display = 'none';
+      }
+    }
+
+    function launchConfetti(team) {
+      stopConfetti();
+      const canvas = $('confettiCanvas');
+      if (!canvas) return;
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+
+      const palette = team === 'blue'
+        ? ['#2563EB', '#60A5FA', '#F5B82E', '#5B37B7', '#FFFFFF']
+        : ['#DC2626', '#F87171', '#F5B82E', '#5B37B7', '#FFFFFF'];
+
+      const pieces = [];
+      for (let i = 0; i < 140; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.65,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 3.4,
+          vy: 2.6 + Math.random() * 3.8,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          color: palette[i % palette.length]
+        });
+      }
+
+      const start = performance.now();
+      const duration = 5200;
+
+      function frame(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const alpha = elapsed > duration - 1000 ? Math.max(0, (duration - elapsed) / 1000) : 1;
+        ctx.globalAlpha = alpha;
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20 && elapsed < duration - 1200) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        ctx.globalAlpha = 1;
+        if (elapsed < duration) {
+          state.confettiRaf = requestAnimationFrame(frame);
+        } else {
+          stopConfetti();
+        }
+      }
+
+      state.confettiRaf = requestAnimationFrame(frame);
+    }
+
+    /* ============================================================
        Win Modal & Controls
        ============================================================ */
     function showWinModal(team) {
+      stopQuestionTimer();
       sfx.win();
+      launchConfetti(team);
       const winner = state.players[team];
       $('winAvatar').src = winner.avatarSrc;
       $('winTeamBadge').textContent = team === 'blue' ? '🏆 فاز الفريق الأزرق (فوق ↕ تحت)' : '🏆 فاز الفريق الأحمر (يمين ↔ يسار)';
@@ -4383,6 +4740,7 @@
 
     $('newMatchBtn').addEventListener('click', () => {
       $('winModal').classList.remove('open');
+      stopConfetti();
       if (state.mode === 'online') {
         startRealOnlineSearch();
       } else {
@@ -4394,12 +4752,35 @@
       sfx.click();
       stopOnlinePolling();
       clearTimeout(state.transitionTimer);
+      stopQuestionTimer();
+      stopConfetti();
       showScreen('screenLobby');
     });
 
     /* ============================================================
        In-Game Live Chat (Firebase sibling node + Local support)
        ============================================================ */
+    function showAvatarSpeech(team, text) {
+      const el = $(team === 'red' ? 'redSpeech' : 'blueSpeech');
+      if (!el || !text) return;
+      el.textContent = text;
+      el.classList.remove('visible');
+      void el.offsetWidth;
+      el.classList.add('visible');
+      clearTimeout(state.speechTimers[team]);
+      state.speechTimers[team] = setTimeout(() => {
+        el.classList.remove('visible');
+      }, 6000);
+    }
+
+    function clearAvatarSpeeches() {
+      ['blue', 'red'].forEach(t => {
+        clearTimeout(state.speechTimers[t]);
+        const el = $(t === 'red' ? 'redSpeech' : 'blueSpeech');
+        if (el) el.classList.remove('visible');
+      });
+    }
+
     function renderChatMessages() {
       const box = $('chatMessages');
       if (!box) return;
@@ -4449,8 +4830,11 @@
         const list = data ? Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
         if (list.length !== state.lastChatCount) {
           const newest = list[list.length - 1];
-          if (list.length > state.lastChatCount && newest && newest.senderId !== state.playerId) {
-            sfx.chat();
+          if (list.length > state.lastChatCount && newest) {
+            if (newest.senderId !== state.playerId) {
+              sfx.chat();
+            }
+            showAvatarSpeech(newest.team || 'blue', newest.text);
           }
           state.chatMessages = list.slice(-50);
           state.lastChatCount = list.length;
@@ -4480,6 +4864,7 @@
       state.chatMessages.push(msg);
       state.lastChatCount = state.chatMessages.length;
       renderChatMessages();
+      showAvatarSpeech(msg.team, msg.text);
 
       if (state.mode === 'online' && state.roomId) {
         try {
@@ -4514,5 +4899,6 @@
     loadSavedPrefs();
     renderAvatarPickers();
   </script>
+  <canvas id="confettiCanvas"></canvas>
 </body>
 </html>
