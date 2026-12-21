@@ -1546,6 +1546,77 @@
       display: none;
     }
 
+    /* Quick Voice Notes in Chat */
+    .voice-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--purple);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .voice-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      transform: translateY(-1px);
+    }
+
+    .voice-btn.recording {
+      width: auto;
+      padding: 0 11px;
+      gap: 5px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      animation: timerPulse 0.7s ease infinite alternate;
+    }
+
+    .voice-cancel-btn {
+      display: none;
+      width: 34px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .voice-cancel-btn.visible {
+      display: grid;
+      place-items: center;
+    }
+
+    .voice-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--red);
+      min-height: 0;
+    }
+
+    .chat-audio {
+      display: block;
+      width: 205px;
+      max-width: 100%;
+      height: 34px;
+      margin-top: 4px;
+      border-radius: 999px;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -1905,9 +1976,12 @@
             <button type="button" class="quick-chip" data-msg="بالتوفيق 💪">بالتوفيق 💪</button>
           </div>
           <div class="chat-input-row">
+            <button type="button" id="chatVoiceBtn" class="voice-btn" title="تسجيل رسالة صوتية سريعة (حتى 10 ثوانٍ)" aria-label="تسجيل رسالة صوتية">🎤</button>
+            <button type="button" id="chatVoiceCancelBtn" class="voice-cancel-btn" title="إلغاء التسجيل" aria-label="إلغاء">✕</button>
             <input type="text" id="chatInput" class="chat-input" maxlength="120" placeholder="اكتب رسالة لخصمك..." autocomplete="off" />
             <button type="button" id="chatSendBtn" class="chat-send-btn">إرسال</button>
           </div>
+          <div class="voice-status" id="voiceStatus"></div>
         </section>
         </div>
       </div>
@@ -4810,11 +4884,20 @@
         sender.className = 'chat-sender';
         sender.textContent = m.name || (m.team === 'red' ? 'الأحمر' : 'الأزرق');
 
-        const body = document.createElement('span');
-        body.textContent = m.text;
-
         bubble.appendChild(sender);
-        bubble.appendChild(body);
+        if (m.audioData) {
+          const audioEl = document.createElement('audio');
+          audioEl.className = 'chat-audio';
+          audioEl.controls = true;
+          audioEl.preload = 'metadata';
+          audioEl.setAttribute('playsinline', '');
+          audioEl.src = m.audioData;
+          bubble.appendChild(audioEl);
+        } else {
+          const body = document.createElement('span');
+          body.textContent = m.text;
+          bubble.appendChild(body);
+        }
         row.appendChild(img);
         row.appendChild(bubble);
         box.appendChild(row);
@@ -4834,7 +4917,7 @@
             if (newest.senderId !== state.playerId) {
               sfx.chat();
             }
-            showAvatarSpeech(newest.team || 'blue', newest.text);
+            showAvatarSpeech(newest.team || 'blue', newest.audioData ? '🎤 رسالة صوتية' : newest.text);
           }
           state.chatMessages = list.slice(-50);
           state.lastChatCount = list.length;
@@ -4891,6 +4974,145 @@
       btn.addEventListener('click', () => {
         sendChatMessage(btn.getAttribute('data-msg'));
       });
+    });
+
+    /* ============================================================
+       Quick Voice Notes (up to 10s, iOS Safari & Chrome compatible)
+       ============================================================ */
+    let mediaRecorder = null;
+    let voiceStream = null;
+    let voiceChunks = [];
+    let voiceTimer = null;
+    let voiceElapsed = 0;
+    let voiceCancelled = false;
+
+    function setVoiceStatus(msg) {
+      const el = $('voiceStatus');
+      if (el) el.textContent = msg || '';
+    }
+
+    function resetVoiceUI() {
+      clearInterval(voiceTimer);
+      voiceTimer = null;
+      voiceElapsed = 0;
+      const btn = $('chatVoiceBtn');
+      const cancelBtn = $('chatVoiceCancelBtn');
+      if (btn) {
+        btn.classList.remove('recording');
+        btn.textContent = '🎤';
+      }
+      if (cancelBtn) cancelBtn.classList.remove('visible');
+      if (voiceStream) {
+        voiceStream.getTracks().forEach(t => t.stop());
+        voiceStream = null;
+      }
+      mediaRecorder = null;
+    }
+
+    async function sendVoiceMessage(audioDataUrl, durationSec) {
+      const activeTeam = state.mode === 'online'
+        ? (state.myTeam || 'blue')
+        : (state.activeQuestion ? state.activeQuestion.responder : state.turn);
+      const p = state.players[activeTeam];
+      const msg = {
+        senderId: state.playerId,
+        team: activeTeam,
+        name: p ? p.name : state.profile.name,
+        avatarId: p ? p.avatarId : state.profile.avatarId,
+        text: `🎤 رسالة صوتية (${durationSec} ث)`,
+        audioData: audioDataUrl,
+        ts: Date.now()
+      };
+
+      sfx.click();
+      state.chatMessages.push(msg);
+      state.lastChatCount = state.chatMessages.length;
+      renderChatMessages();
+      showAvatarSpeech(msg.team, '🎤 رسالة صوتية');
+
+      if (state.mode === 'online' && state.roomId) {
+        try {
+          await fbRequest(`huroof_chats/${state.roomId}`, 'POST', msg);
+        } catch (e) {
+          setVoiceStatus('تعذّر إرسال الصوت، جرّب رسالة أقصر.');
+        }
+      }
+    }
+
+    async function toggleVoiceRecording() {
+      setVoiceStatus('');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        voiceCancelled = false;
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        setVoiceStatus('متصفحك لا يدعم تسجيل الصوت.');
+        return;
+      }
+
+      try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'];
+        const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+        const options = { audioBitsPerSecond: 24000 };
+        if (chosenMime) options.mimeType = chosenMime;
+
+        voiceChunks = [];
+        voiceCancelled = false;
+        voiceElapsed = 0;
+        mediaRecorder = new MediaRecorder(voiceStream, options);
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data && e.data.size > 0) voiceChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const finalSecs = Math.max(1, voiceElapsed);
+          const wasCancelled = voiceCancelled;
+          const mime = (mediaRecorder && mediaRecorder.mimeType) || chosenMime || 'audio/webm';
+          const blob = new Blob(voiceChunks, { type: mime });
+          resetVoiceUI();
+          if (wasCancelled || blob.size < 200) return;
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            if (typeof reader.result === 'string') {
+              sendVoiceMessage(reader.result, finalSecs);
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        const btn = $('chatVoiceBtn');
+        const cancelBtn = $('chatVoiceCancelBtn');
+        btn.classList.add('recording');
+        btn.textContent = '⏹️ 0:00';
+        cancelBtn.classList.add('visible');
+
+        voiceTimer = setInterval(() => {
+          voiceElapsed++;
+          btn.textContent = `⏹️ 0:${String(voiceElapsed).padStart(2, '0')}`;
+          if (voiceElapsed >= 10 && mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+          }
+        }, 1000);
+      } catch (err) {
+        resetVoiceUI();
+        setVoiceStatus('يرجى السماح بصلاحية المايكروفون لتسجيل رسالة صوتية.');
+      }
+    }
+
+    $('chatVoiceBtn').addEventListener('click', toggleVoiceRecording);
+    $('chatVoiceCancelBtn').addEventListener('click', () => {
+      voiceCancelled = true;
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      } else {
+        resetVoiceUI();
+      }
     });
 
     /* ============================================================
