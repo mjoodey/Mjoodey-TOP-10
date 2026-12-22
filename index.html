@@ -418,46 +418,97 @@
     .q-feedback.warn { background: var(--gold-soft); color: #B45309; }
     .q-feedback.bad { background: var(--red-soft); color: var(--red); }
 
-    /* Stage 2: GeoGuessr 3D */
+    /* Global Touch & Smoothness */
+    button, .hex-cell, .avatar-option, .opt-btn, .quick-chip {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active:not(:disabled) { transform: scale(0.97) !important; }
+
+    /* Stage 2: GeoGuessr 3D (White & Blue Theme + Ultra-Smooth) */
     .geo-photo-wrap {
       width: 100%; border-radius: 16px; overflow: hidden; border: 2px solid var(--border);
-      margin-bottom: 12px; position: relative; background: #141024;
+      margin-bottom: 10px; position: relative; background: #141024;
+      box-shadow: var(--shadow-sm);
     }
     .geo-photo-wrap img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .geo-photo-tag {
-      position: absolute; top: 10px; right: 10px; background: rgba(20, 16, 36, 0.78);
-      color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
-      backdrop-filter: blur(6px);
+      position: absolute; top: 10px; right: 10px; background: rgba(20, 16, 36, 0.8);
+      color: #fff; padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      backdrop-filter: blur(8px);
     }
 
     .globe-box {
-      position: relative; width: 100%; max-width: 440px; margin: 0 auto 12px;
-      border-radius: 20px; background: radial-gradient(circle at 50% 45%, #1A1336, #0B0818);
-      border: 2px solid var(--border); overflow: hidden; touch-action: none;
+      position: relative; width: 100%; max-width: 500px; margin: 0 auto 12px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 42%, #EFF6FF 0%, #DBEAFE 55%, #BFDBFE 100%);
+      border: 2px solid #93C5FD;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16), inset 0 0 28px rgba(255, 255, 255, 0.65);
+      overflow: hidden; touch-action: none;
     }
-    #globeCanvas { width: 100%; height: 340px; display: block; cursor: grab; }
+    body.dark .globe-box {
+      background: radial-gradient(circle at 50% 42%, #1E3A8A 0%, #172554 65%, #0F172A 100%);
+      border-color: #3B82F6;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.5);
+    }
+    #globeCanvas { width: 100%; height: 360px; display: block; cursor: grab; }
     #globeCanvas:active { cursor: grabbing; }
     .globe-controls {
-      position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px;
+      position: absolute; bottom: 12px; left: 12px; display: flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.88); padding: 4px; border-radius: 14px;
+      border: 1px solid #BFDBFE; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+      backdrop-filter: blur(8px);
+    }
+    body.dark .globe-controls {
+      background: rgba(15, 23, 42, 0.85); border-color: rgba(147, 197, 253, 0.35);
     }
     .globe-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(20, 16, 36, 0.75); color: #fff; font-size: 1.05rem; font-weight: 900;
-      cursor: pointer; display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #BFDBFE;
+      background: #EFF6FF; color: #1D4ED8; font-size: 1.05rem; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center; transition: background 0.14s ease;
     }
+    .globe-btn:hover { background: #2563EB; color: #fff; border-color: #2563EB; }
+    body.dark .globe-btn { background: #1E3A8A; color: #EFF6FF; border-color: #3B82F6; }
+    .globe-zoom-badge {
+      font-size: 0.74rem; font-weight: 900; color: #1D4ED8; padding: 0 6px;
+      font-variant-numeric: tabular-nums; min-width: 38px; text-align: center;
+    }
+    body.dark .globe-zoom-badge { color: #93C5FD; }
     .globe-hint {
-      position: absolute; top: 10px; left: 10px; background: rgba(20, 16, 36, 0.75);
-      color: #F7F2E7; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, 0.88);
+      color: #1E3A8A; border: 1px solid #BFDBFE;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 800;
+      backdrop-filter: blur(6px); pointer-events: none;
     }
+    body.dark .globe-hint { background: rgba(15, 23, 42, 0.82); color: #DBEAFE; border-color: #3B82F6; }
 
     .geo-result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .res-box {
-      padding: 10px 12px; border-radius: 14px; text-align: center;
+      padding: 11px 12px; border-radius: 14px; text-align: center;
       background: var(--blue-soft); border: 1.5px solid color-mix(in srgb, var(--blue) 35%, transparent);
       font-size: 0.86rem; font-weight: 800;
     }
     .res-box.red { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
-    .res-box strong { display: block; font-size: 1.08rem; font-weight: 900; }
+    .res-box strong { display: block; font-size: 1.06rem; font-weight: 900; margin-bottom: 2px; }
+
+    /* Bluff Reveal Option Cards */
+    .bluff-reveal-list { display: grid; gap: 8px; }
+    .bluff-reveal-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 11px 13px; border-radius: 13px; border: 2px solid var(--border);
+      background: var(--surface); font-size: 0.92rem; font-weight: 800;
+    }
+    .bluff-reveal-item.is-correct { border-color: var(--success); background: rgba(22, 163, 74, 0.11); }
+    .bluff-reveal-item.is-bluff { border-color: var(--purple); background: var(--purple-soft); }
+    .bluff-reveal-item.is-picked-wrong { border-color: var(--red); background: var(--red-soft); }
+    .bluff-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .b-tag {
+      font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-tag.truth { background: var(--success); color: #fff; }
+    .b-tag.bluff { background: var(--purple); color: #fff; }
+    .b-tag.picked { background: var(--gold); color: #1F1836; box-shadow: 0 2px 8px rgba(245, 184, 46, 0.35); }
 
     /* Stage 3: Truth or Bluff */
     .bluff-box { display: flex; flex-direction: column; gap: 12px; }
@@ -561,11 +612,17 @@
 
     @media (max-width: 920px) { .arena-layout { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
+      .app-shell { padding: 12px 10px 36px; }
+      .stepper-bar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; scrollbar-width: none; }
+      .stepper-bar::-webkit-scrollbar { display: none; }
+      .step-chip { flex-shrink: 0; font-size: 0.74rem; padding: 5px 10px; }
       .avatar-grid { grid-template-columns: repeat(2, 1fr); }
       .vs-header { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
       .vs-center { grid-column: 1 / -1; order: -1; flex-direction: row; justify-content: space-between; width: 100%; }
       .tourney-roadmap, .podium-grid, .geo-result-grid { grid-template-columns: 1fr; }
       .player-card img { width: 42px; height: 42px; }
+      #globeCanvas { height: 310px; }
+      .stage-panel { padding: 13px; }
     }
   </style>
 </head>
@@ -734,16 +791,25 @@
               <span id="geoStatusText">🌍 لفّ الكرة الأرضية 3D وحط نقطتك على الدولة!</span>
               <span style="color: var(--purple);" id="geoRoundBadge">الجولة 1 / 2</span>
             </div>
+            <div class="q-timer-wrap" id="geoTimerWrap" style="margin-bottom:10px;">
+              <div class="q-timer-row">
+                <span>وقت اختيار الموقع</span>
+                <span class="q-timer-pill" id="geoTimerPill">⏱️ 15 ث</span>
+              </div>
+              <div class="q-timer-track"><div class="q-timer-fill" id="geoTimerFill"></div></div>
+            </div>
             <div class="geo-photo-wrap">
               <img id="geoPhotoImg" src="" alt="صورة المعلم" />
               <span class="geo-photo-tag" id="geoPhotoTag">أين التُقطت هذه الصورة؟</span>
             </div>
             <div class="globe-box">
               <canvas id="globeCanvas"></canvas>
-              <span class="globe-hint">اسحب لتدوير الكرة • اضغط لوضع الدبوس 📍</span>
+              <span class="globe-hint">اسحب للتدوير • قرّب بإصبعين أو + • اضغط للدبوس 📍</span>
               <div class="globe-controls">
-                <button type="button" class="globe-btn" id="globeZoomIn">+</button>
-                <button type="button" class="globe-btn" id="globeZoomOut">−</button>
+                <button type="button" class="globe-btn" id="globeZoomIn" title="تكبير">+</button>
+                <span class="globe-zoom-badge" id="globeZoomLabel">1.0x</span>
+                <button type="button" class="globe-btn" id="globeZoomOut" title="تصغير">−</button>
+                <button type="button" class="globe-btn" id="globeZoomReset" title="إعادة ضبط">↺</button>
               </div>
             </div>
             <div id="geoControlsArea"></div>
@@ -2552,13 +2618,24 @@
       heartbeatInterval: null,
       transitionTimer: null,
       questionTimerInterval: null,
+      geoTimerInterval: null,
+      bluffTimerInterval: null,
       bidTimerInterval: null,
       lastTickSecond: null,
       confettiRaf: null,
       localP2AvatarId: 'woman',
       localCurtainDismissed: false,
       localGeoDraftPin: null,
-      localBidInputVal: 4
+      localBidInputVal: 4,
+      isPollingRoom: false,
+      geoTimerKey: null,
+      geoLocalDeadline: 0,
+      bluffTimerKey: null,
+      bluffLocalDeadline: 0,
+      bidTimerKey: null,
+      bidLocalDeadline: 0,
+      lastBluffRenderKey: null,
+      lastBidRenderKey: null
     };
 
     function totalScore(team) {
@@ -2823,16 +2900,22 @@
 
     function startRoomSyncPolling() {
       stopOnlinePolling();
+      state.isPollingRoom = false;
       state.pollInterval = setInterval(async () => {
-        if (state.mode !== 'online' || !state.roomId) return;
+        if (state.mode !== 'online' || !state.roomId || state.isPollingRoom) return;
+        state.isPollingRoom = true;
         try {
-          const room = await fbRequest(`huroof_rooms/${state.roomId}`, 'GET');
+          const [room] = await Promise.all([
+            fbRequest(`huroof_rooms/${state.roomId}`, 'GET'),
+            fetchOnlineChat()
+          ]);
           if (room && (room.updatedAt || 0) > state.lastSyncTs) {
             applyRoomState(room);
           }
-          await fetchOnlineChat();
-        } catch (e) {}
-      }, 1100);
+        } catch (e) {} finally {
+          state.isPollingRoom = false;
+        }
+      }, 700);
     }
 
     async function pushRoomState() {
@@ -2860,6 +2943,26 @@
       try { await fbRequest(`huroof_rooms/${state.roomId}`, 'PUT', payload); } catch (e) {}
     }
 
+    function sanitizeRoomObjects() {
+      if (state.geo) {
+        if (!state.geo.pins || typeof state.geo.pins !== 'object') state.geo.pins = { blue: null, red: null };
+        if (state.geo.pins.blue === undefined) state.geo.pins.blue = null;
+        if (state.geo.pins.red === undefined) state.geo.pins.red = null;
+        if (!Array.isArray(state.geo.order)) state.geo.order = [0, 1];
+      }
+      if (state.bluff) {
+        if (!Array.isArray(state.bluff.options)) state.bluff.options = [];
+        if (!Array.isArray(state.bluff.qOrder)) state.bluff.qOrder = [0, 1, 2, 3];
+        if (!state.bluff.roundPts) state.bluff.roundPts = { blue: 0, red: 0 };
+        if (!state.bluff.roundsWon) state.bluff.roundsWon = { blue: 0, red: 0 };
+      }
+      if (state.bid) {
+        if (!Array.isArray(state.bid.answers)) state.bid.answers = [];
+        if (!Array.isArray(state.bid.normUsed)) state.bid.normUsed = [];
+        if (!Array.isArray(state.bid.order)) state.bid.order = [0, 1];
+      }
+    }
+
     function applyRoomState(room) {
       const prevStage = state.stage;
       state.lastSyncTs = room.updatedAt || Date.now();
@@ -2877,9 +2980,16 @@
       state.bluff = room.bluff || null;
       state.bid = room.bid || null;
 
+      sanitizeRoomObjects();
+
       if (prevStage !== state.stage) {
         state.localGeoDraftPin = null;
         state.localCurtainDismissed = false;
+        state.lastBluffRenderKey = null;
+        state.lastBidRenderKey = null;
+        state.geoTimerKey = null;
+        state.bluffTimerKey = null;
+        state.bidTimerKey = null;
       }
 
       renderTournamentUI();
@@ -2926,10 +3036,15 @@
       showScreen('screenGame');
     });
 
+    function stopGeoTimer() { clearInterval(state.geoTimerInterval); state.geoTimerInterval = null; }
+    function stopBluffTimer() { clearInterval(state.bluffTimerInterval); state.bluffTimerInterval = null; }
+    function stopBidTimer() { clearInterval(state.bidTimerInterval); state.bidTimerInterval = null; }
+
     /* ============================================================
        Master UI Renderer across All 5 Stages
        ============================================================ */
     function renderTournamentUI() {
+      sanitizeRoomObjects();
       $('blueAvatar').src = state.players.blue.avatarSrc;
       $('blueName').textContent = state.players.blue.name;
       $('redAvatar').src = state.players.red.avatarSrc;
@@ -2944,20 +3059,19 @@
         chip.classList.toggle('done', s < state.stage);
       });
 
-      // Active stage panel visibility
       for (let i = 1; i <= 5; i++) {
         $(`stage${i}Panel`).classList.toggle('active', state.stage === i);
       }
 
-      // Show Stage 1 Question Card only during Stage 1
       $('questionPanel').style.display = state.stage === 1 ? 'flex' : 'none';
       $('sideColumn').style.display = state.stage === 5 ? 'none' : 'flex';
       $('arenaMainGrid').style.gridTemplateColumns = state.stage === 5 ? '1fr' : '';
 
-      // Active turn ring
       let activeTeam = null;
       if (state.stage === 1 && !state.s1Winner) {
         activeTeam = state.activeQuestion ? state.activeQuestion.responder : state.turn;
+      } else if (state.stage === 2 && state.geo && !state.geo.revealed) {
+        activeTeam = state.mode === 'local' ? state.geo.localTurn : null;
       } else if (state.stage === 3 && state.bluff) {
         activeTeam = state.bluff.phase === 'write' ? state.bluff.writer : (state.bluff.phase === 'guess' ? state.bluff.guesser : null);
       } else if (state.stage === 4 && state.bid) {
@@ -2966,8 +3080,10 @@
       $('bluePlayerCard').classList.toggle('active-turn', activeTeam === 'blue');
       $('redPlayerCard').classList.toggle('active-turn', activeTeam === 'red');
 
-      stopQuestionTimer();
-      stopBidTimer();
+      if (state.stage !== 1) stopQuestionTimer();
+      if (state.stage !== 2) stopGeoTimer();
+      if (state.stage !== 3) stopBluffTimer();
+      if (state.stage !== 4) stopBidTimer();
 
       if (state.stage === 1) renderStage1Hex();
       else if (state.stage === 2) renderStage2Geo();
@@ -3262,24 +3378,32 @@
     });
 
     /* ============================================================
-       STAGE 2: GEOGUESSR 3D (2 Rounds + Real 3D Rotating Earth)
+       STAGE 2: GEOGUESSR 3D (2 Rounds • 15s Timer • White & Blue Globe • Deep Zoom)
        ============================================================ */
     let worldLandGeo = null;
-    let globeRot = [-20, -25]; // [lambda, phi]
-    let globeScale = 145;
+    let globeRot = [-25, -26];
+    let globeScale = 155;
+    const GLOBE_BASE_SCALE = 155;
+    const GLOBE_MIN_SCALE = 125;
+    const GLOBE_MAX_SCALE = 1550; // 10x deep zoom!
     let globeDragging = false;
     let globeDragMoved = false;
     let globeStartPt = [0, 0];
     let globeStartRot = [0, 0];
+    let globeVel = [0, 0];
+    let globeLastPt = [0, 0];
+    let globeRafId = null;
+    let globeNeedsDraw = false;
+    let globePinchDist = null;
+    let globePinchStartScale = GLOBE_BASE_SCALE;
 
-    // Load real world countries topojson asynchronously (with clean built-in fallback)
     (async function loadWorldMap() {
       try {
         const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
         if (res.ok && window.topojson) {
           const topo = await res.json();
           worldLandGeo = topojson.feature(topo, topo.objects.countries);
-          if (state.stage === 2) drawGlobe();
+          if (state.stage === 2) scheduleGlobeDraw();
         }
       } catch (e) {}
     })();
@@ -3292,10 +3416,61 @@
       return Math.round(2 * R * Math.asin(Math.sqrt(a)));
     }
 
+    function updateGlobeZoomBadge() {
+      const el = $('globeZoomLabel');
+      if (el) el.textContent = (globeScale / GLOBE_BASE_SCALE).toFixed(1) + 'x';
+    }
+
+    function scheduleGlobeDraw() {
+      if (globeNeedsDraw) return;
+      globeNeedsDraw = true;
+      globeRafId = requestAnimationFrame(() => {
+        globeNeedsDraw = false;
+        drawGlobe();
+        // Smooth rotational inertia after drag release
+        if (!globeDragging && (Math.abs(globeVel[0]) > 0.04 || Math.abs(globeVel[1]) > 0.04)) {
+          globeRot = [
+            globeRot[0] + globeVel[0],
+            Math.max(-84, Math.min(84, globeRot[1] + globeVel[1]))
+          ];
+          globeVel[0] *= 0.88;
+          globeVel[1] *= 0.88;
+          scheduleGlobeDraw();
+        }
+      });
+    }
+
+    function animateGlobeTo(targetLon, targetLat, targetScale) {
+      const startRot = [...globeRot];
+      const startScale = globeScale;
+      const endRot = [-targetLon, -targetLat];
+      // Shortest angular path for longitude
+      let dLon = endRot[0] - startRot[0];
+      while (dLon > 180) dLon -= 360;
+      while (dLon < -180) dLon += 360;
+      const dLat = endRot[1] - startRot[1];
+      const t0 = performance.now();
+      const dur = 550;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        globeRot = [startRot[0] + dLon * ease, startRot[1] + dLat * ease];
+        globeScale = startScale + (targetScale - startScale) * ease;
+        updateGlobeZoomBadge();
+        drawGlobe();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
     function initStage2Geo() {
       const order = pickRandomIndices(GEO_LOCATIONS.length, 2);
       state.stage = 2;
       state.localGeoDraftPin = null;
+      state.geoTimerKey = null;
+      globeRot = [-25, -26];
+      globeScale = GLOBE_BASE_SCALE;
+      globeVel = [0, 0];
       state.geo = {
         round: 1,
         order,
@@ -3320,25 +3495,58 @@
       };
 
       const onDown = e => {
+        if (e.touches && e.touches.length === 2) {
+          globeDragging = false;
+          globeDragMoved = true;
+          globePinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          globePinchStartScale = globeScale;
+          return;
+        }
+        globePinchDist = null;
         globeDragging = true;
         globeDragMoved = false;
+        globeVel = [0, 0];
         globeStartPt = getXY(e);
+        globeLastPt = [...globeStartPt];
         globeStartRot = [...globeRot];
       };
 
       const onMove = e => {
+        if (e.touches && e.touches.length === 2 && globePinchDist) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          globeScale = Math.max(GLOBE_MIN_SCALE, Math.min(GLOBE_MAX_SCALE, globePinchStartScale * (dist / globePinchDist)));
+          updateGlobeZoomBadge();
+          scheduleGlobeDraw();
+          return;
+        }
         if (!globeDragging) return;
         const [x, y] = getXY(e);
         const dx = x - globeStartPt[0], dy = y - globeStartPt[1];
         if (Math.hypot(dx, dy) > 5) globeDragMoved = true;
+        const sens = 68 / globeScale;
+        const stepX = (x - globeLastPt[0]) * sens;
+        const stepY = -(y - globeLastPt[1]) * sens;
+        globeVel = [stepX * 0.7, stepY * 0.7];
+        globeLastPt = [x, y];
         globeRot = [
-          globeStartRot[0] + dx * (75 / globeScale),
-          Math.max(-80, Math.min(80, globeStartRot[1] - dy * (75 / globeScale)))
+          globeStartRot[0] + dx * sens,
+          Math.max(-84, Math.min(84, globeStartRot[1] - dy * sens))
         ];
-        drawGlobe();
+        scheduleGlobeDraw();
       };
 
       const onUp = e => {
+        if (globePinchDist && (!e.touches || e.touches.length < 2)) {
+          globePinchDist = null;
+          return;
+        }
         if (!globeDragging) return;
         globeDragging = false;
         if (!globeDragMoved && state.stage === 2 && state.geo && !state.geo.revealed) {
@@ -3346,6 +3554,8 @@
           const pt = e.changedTouches ? e.changedTouches[0] : e;
           const x = pt.clientX - rect.left, y = pt.clientY - rect.top;
           placeGeoPinAtPixel(x, y, rect.width, rect.height);
+        } else {
+          scheduleGlobeDraw();
         }
       };
 
@@ -3353,93 +3563,149 @@
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
       canvas.addEventListener('touchstart', onDown, { passive: true });
-      canvas.addEventListener('touchmove', onMove, { passive: true });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
       canvas.addEventListener('touchend', onUp);
 
-      $('globeZoomIn').addEventListener('click', () => { globeScale = Math.min(360, globeScale * 1.25); drawGlobe(); });
-      $('globeZoomOut').addEventListener('click', () => { globeScale = Math.max(110, globeScale / 1.25); drawGlobe(); });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        globeScale = Math.max(GLOBE_MIN_SCALE, Math.min(GLOBE_MAX_SCALE, globeScale * factor));
+        updateGlobeZoomBadge();
+        scheduleGlobeDraw();
+      }, { passive: false });
+
+      $('globeZoomIn').addEventListener('click', () => {
+        sfx.click();
+        globeScale = Math.min(GLOBE_MAX_SCALE, globeScale * 1.45);
+        updateGlobeZoomBadge();
+        scheduleGlobeDraw();
+      });
+      $('globeZoomOut').addEventListener('click', () => {
+        sfx.click();
+        globeScale = Math.max(GLOBE_MIN_SCALE, globeScale / 1.45);
+        updateGlobeZoomBadge();
+        scheduleGlobeDraw();
+      });
+      $('globeZoomReset').addEventListener('click', () => {
+        sfx.click();
+        globeVel = [0, 0];
+        animateGlobeTo(25, 26, GLOBE_BASE_SCALE);
+      });
     }
 
     function placeGeoPinAtPixel(x, y, w, h) {
-      if (!window.d3) return;
+      if (!window.d3 || !state.geo) return;
       const team = state.mode === 'online' ? state.myTeam : state.geo.localTurn;
-      if (state.geo.pins[team]) return; // already locked
+      if (state.geo.pins[team]) return;
 
       const proj = d3.geoOrthographic().scale(globeScale).translate([w / 2, h / 2]).rotate(globeRot).clipAngle(90);
       const coords = proj.invert([x, y]);
       if (!coords || isNaN(coords[0]) || isNaN(coords[1])) return;
-      // Check inside sphere radius
       if (Math.hypot(x - w / 2, y - h / 2) > globeScale) return;
 
       sfx.click();
       state.localGeoDraftPin = { lon: Number(coords[0].toFixed(3)), lat: Number(coords[1].toFixed(3)) };
-      drawGlobe();
+      scheduleGlobeDraw();
       renderGeoControls();
     }
 
     function drawGlobe() {
       const canvas = $('globeCanvas');
       if (!canvas || !window.d3) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth || 380;
-      const h = canvas.clientHeight || 340;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      const h = canvas.clientHeight || 360;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
       const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const proj = d3.geoOrthographic().scale(globeScale).translate([w / 2, h / 2]).rotate(globeRot).clipAngle(90);
+      const cx = w / 2, cy = h / 2;
+      const proj = d3.geoOrthographic().scale(globeScale).translate([cx, cy]).rotate(globeRot).clipAngle(90);
       const path = d3.geoPath(proj, ctx);
 
-      // Atmospheric glow + 3D Ocean sphere
-      const oceanGrad = ctx.createRadialGradient(w / 2 - globeScale * 0.3, h / 2 - globeScale * 0.3, globeScale * 0.1, w / 2, h / 2, globeScale);
-      oceanGrad.addColorStop(0, '#38BDF8');
-      oceanGrad.addColorStop(0.55, '#1D4ED8');
-      oceanGrad.addColorStop(1, '#0F172A');
+      // Soft outer atmospheric sky-blue halo
+      if (globeScale < Math.max(w, h) * 1.1) {
+        const halo = ctx.createRadialGradient(cx, cy, globeScale * 0.92, cx, cy, globeScale * 1.14);
+        halo.addColorStop(0, 'rgba(59, 130, 246, 0.34)');
+        halo.addColorStop(0.55, 'rgba(96, 165, 250, 0.14)');
+        halo.addColorStop(1, 'rgba(96, 165, 250, 0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, globeScale * 1.14, 0, Math.PI * 2);
+        ctx.fillStyle = halo;
+        ctx.fill();
+      }
+
+      // Vibrant Blue 3D Ocean Sphere
+      const oceanGrad = ctx.createRadialGradient(
+        cx - globeScale * 0.28, cy - globeScale * 0.28, globeScale * 0.08,
+        cx, cy, globeScale * 1.04
+      );
+      oceanGrad.addColorStop(0, '#60A5FA');
+      oceanGrad.addColorStop(0.48, '#2563EB');
+      oceanGrad.addColorStop(1, '#1E40AF');
 
       ctx.beginPath();
       path({ type: 'Sphere' });
       ctx.fillStyle = oceanGrad;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(245, 184, 46, 0.55)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
 
-      // Graticule grid
+      // Subtle White Graticule Grid
       ctx.beginPath();
       path(d3.geoGraticule10());
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
       ctx.lineWidth = 0.7;
       ctx.stroke();
 
-      // Landmasses & country borders
+      // Crisp Pure-White Continents & Blue Country Borders
       if (worldLandGeo) {
+        const zoomFactor = globeScale / GLOBE_BASE_SCALE;
         ctx.beginPath();
         path(worldLandGeo);
-        ctx.fillStyle = '#34D399';
+        ctx.fillStyle = '#FFFFFF';
         ctx.fill();
-        ctx.strokeStyle = '#065F46';
-        ctx.lineWidth = 0.65;
+        ctx.strokeStyle = zoomFactor > 2.2 ? '#3B82F6' : '#60A5FA';
+        ctx.lineWidth = Math.min(1.4, 0.65 + zoomFactor * 0.12);
         ctx.stroke();
       }
+
+      // Crisp Glossy Rim Highlight on Sphere Edge
+      ctx.beginPath();
+      path({ type: 'Sphere' });
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
 
       const drawPin = (lon, lat, color, label) => {
         const dist = d3.geoDistance([lon, lat], [-globeRot[0], -globeRot[1]]);
         if (dist > Math.PI / 2) return;
-        const [px, py] = proj([lon, lat]);
+        const pt = proj([lon, lat]);
+        if (!pt) return;
+        const [px, py] = pt;
+        // Soft outer ring
         ctx.beginPath();
-        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.fillStyle = color + '33';
+        ctx.fill();
+        // Pin core
+        ctx.beginPath();
+        ctx.arc(px, py, 6.8, 0, Math.PI * 2);
         ctx.fillStyle = color;
         ctx.fill();
-        ctx.strokeStyle = '#fff';
+        ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2.5;
         ctx.stroke();
         if (label) {
-          ctx.font = 'bold 12px Cairo, sans-serif';
-          ctx.fillStyle = '#fff';
+          ctx.font = '800 12px Cairo, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(label, px, py - 11);
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.strokeText(label, px, py - 14);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(label, px, py - 14);
         }
       };
 
@@ -3448,38 +3714,127 @@
 
       if (g.revealed) {
         const loc = GEO_LOCATIONS[g.locIdx];
-        // Draw glowing arcs from each pin to true location
         ['blue', 'red'].forEach(t => {
-          if (g.pins[t]) {
+          const p = g.pins[t];
+          if (p && !p.timeout && p.lon !== undefined) {
             ctx.beginPath();
-            path({ type: 'LineString', coordinates: [[g.pins[t].lon, g.pins[t].lat], [loc.lon, loc.lat]] });
-            ctx.strokeStyle = t === 'blue' ? '#60A5FA' : '#F87171';
-            ctx.lineWidth = 2.6;
-            ctx.setLineDash([5, 4]);
+            path({ type: 'LineString', coordinates: [[p.lon, p.lat], [loc.lon, loc.lat]] });
+            ctx.strokeStyle = t === 'blue' ? '#1D4ED8' : '#DC2626';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([6, 4]);
             ctx.stroke();
             ctx.setLineDash([]);
-            drawPin(g.pins[t].lon, g.pins[t].lat, t === 'blue' ? '#2563EB' : '#DC2626', state.players[t].name);
+            drawPin(p.lon, p.lat, t === 'blue' ? '#2563EB' : '#DC2626', state.players[t].name);
           }
         });
-        drawPin(loc.lon, loc.lat, '#F5B82E', '📍 الهدف');
+        drawPin(loc.lon, loc.lat, '#F59E0B', '📍 الهدف');
       } else {
         const myT = state.mode === 'online' ? state.myTeam : g.localTurn;
-        const pin = g.pins[myT] || state.localGeoDraftPin;
-        if (pin) drawPin(pin.lon, pin.lat, myT === 'blue' ? '#2563EB' : '#DC2626', 'نقطتك');
+        const pin = (g.pins[myT] && !g.pins[myT].timeout) ? g.pins[myT] : state.localGeoDraftPin;
+        if (pin && pin.lon !== undefined) {
+          drawPin(pin.lon, pin.lat, myT === 'blue' ? '#2563EB' : '#DC2626', 'نقطتك');
+        }
       }
+    }
+
+    function commitGeoPin(isTimeout = false) {
+      const g = state.geo;
+      if (!g || g.revealed) return;
+      const activeT = state.mode === 'online' ? state.myTeam : g.localTurn;
+      if (g.pins[activeT]) return;
+
+      stopGeoTimer();
+      if (state.localGeoDraftPin) {
+        sfx.correct();
+        g.pins[activeT] = { ...state.localGeoDraftPin };
+      } else if (isTimeout) {
+        sfx.wrong();
+        g.pins[activeT] = { timeout: true };
+      } else {
+        return;
+      }
+      state.localGeoDraftPin = null;
+
+      if (state.mode === 'local' && g.localTurn === 'blue') {
+        g.localTurn = 'red';
+        state.geoTimerKey = null;
+        renderTournamentUI();
+        return;
+      }
+
+      if (g.pins.blue && g.pins.red) {
+        g.revealed = true;
+        const loc = GEO_LOCATIONS[g.locIdx];
+        const calcGeoPts = p => (p && !p.timeout && p.lat !== undefined)
+          ? Math.round(500 * Math.exp(-haversineKm(p.lat, p.lon, loc.lat, loc.lon) / 2200))
+          : 0;
+        state.scores.blue.s2 += calcGeoPts(g.pins.blue);
+        state.scores.red.s2 += calcGeoPts(g.pins.red);
+        sfx.win();
+      }
+      renderTournamentUI();
+      pushRoomState();
+    }
+
+    function syncGeoTimer() {
+      const g = state.geo;
+      const wrap = $('geoTimerWrap');
+      if (!g || state.stage !== 2) { stopGeoTimer(); return; }
+      const activeT = state.mode === 'online' ? state.myTeam : g.localTurn;
+      if (g.revealed || g.pins[activeT]) {
+        stopGeoTimer();
+        if (wrap) wrap.style.display = 'none';
+        return;
+      }
+      if (wrap) wrap.style.display = 'flex';
+
+      const key = `${g.round}_${g.locIdx}_${activeT}`;
+      if (state.geoTimerKey !== key) {
+        state.geoTimerKey = key;
+        state.geoLocalDeadline = Date.now() + 15000;
+      }
+
+      const tickGeo = () => {
+        if (state.stage !== 2 || !state.geo || state.geo.revealed || state.geo.pins[activeT]) {
+          stopGeoTimer();
+          return;
+        }
+        const rem = Math.max(0, state.geoLocalDeadline - Date.now());
+        const secs = Math.ceil(rem / 1000);
+        const pill = $('geoTimerPill'), fill = $('geoTimerFill');
+        if (pill && fill) {
+          pill.textContent = `⏱️ ${secs} ث`;
+          fill.style.width = ((rem / 15000) * 100).toFixed(1) + '%';
+          pill.className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+          fill.className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+        }
+        if (rem <= 0) {
+          commitGeoPin(true);
+        }
+      };
+
+      stopGeoTimer();
+      tickGeo();
+      state.geoTimerInterval = setInterval(tickGeo, 150);
     }
 
     function renderStage2Geo() {
       if (!state.geo) return;
       setupGlobeInteraction();
+      updateGlobeZoomBadge();
       const loc = GEO_LOCATIONS[state.geo.locIdx];
       $('geoRoundBadge').textContent = `الجولة ${state.geo.round} / 2`;
-      $('geoPhotoImg').src = loc.img;
-      $('geoPhotoTag').textContent = state.geo.revealed ? `📍 ${loc.name}` : 'أين التُقطت هذه الصورة؟';
-      if (state.geo.revealed) {
-        globeRot = [-loc.lon, -loc.lat];
+      if ($('geoPhotoImg').getAttribute('src') !== loc.img) {
+        $('geoPhotoImg').src = loc.img;
       }
-      drawGlobe();
+      $('geoPhotoTag').textContent = state.geo.revealed ? `📍 ${loc.name}` : 'أين التُقطت هذه الصورة؟';
+      if (state.geo.revealed && state.geoTimerKey !== `rev_${state.geo.round}`) {
+        state.geoTimerKey = `rev_${state.geo.round}`;
+        animateGlobeTo(loc.lon, loc.lat, 240);
+      } else {
+        scheduleGlobeDraw();
+      }
+      syncGeoTimer();
       renderGeoControls();
     }
 
@@ -3490,15 +3845,17 @@
 
       if (g.revealed) {
         const loc = GEO_LOCATIONS[g.locIdx];
-        const bKm = haversineKm(g.pins.blue.lat, g.pins.blue.lon, loc.lat, loc.lon);
-        const rKm = haversineKm(g.pins.red.lat, g.pins.red.lon, loc.lat, loc.lon);
-        const bPts = Math.round(500 * Math.exp(-bKm / 2200));
-        const rPts = Math.round(500 * Math.exp(-rKm / 2200));
+        const fmtRes = p => {
+          if (!p || p.timeout || p.lat === undefined) return '⏱️ انتهى الوقت • +0 نقطة';
+          const km = haversineKm(p.lat, p.lon, loc.lat, loc.lon);
+          const pts = Math.round(500 * Math.exp(-km / 2200));
+          return `المسافة: ${km.toLocaleString()} كم • +${pts} نقطة`;
+        };
         $('geoStatusText').textContent = `📍 المكان الحقيقي: ${loc.name}`;
         box.innerHTML = `
           <div class="geo-result-grid">
-            <div class="res-box"><strong>${state.players.blue.name}</strong>المسافة: ${bKm.toLocaleString()} كم • +${bPts} نقطة</div>
-            <div class="res-box red"><strong>${state.players.red.name}</strong>المسافة: ${rKm.toLocaleString()} كم • +${rPts} نقطة</div>
+            <div class="res-box"><strong>${state.players.blue.name}</strong>${fmtRes(g.pins.blue)}</div>
+            <div class="res-box red"><strong>${state.players.red.name}</strong>${fmtRes(g.pins.red)}</div>
           </div>
           <button class="btn-gold" id="geoNextBtn">${g.round < 2 ? '🌍 الجولة الثانية (2/2)' : '🎭 الانتقال للمرحلة 3: صح ولا خدعة'}</button>
         `;
@@ -3506,8 +3863,10 @@
           sfx.click();
           if (g.round < 2) {
             state.localGeoDraftPin = null;
+            state.geoTimerKey = null;
             state.geo = { round: 2, order: g.order, locIdx: g.order[1], pins: { blue: null, red: null }, revealed: false, localTurn: 'blue' };
-            globeRot = [-20, -25]; globeScale = 145;
+            globeRot = [-25, -26]; globeScale = GLOBE_BASE_SCALE; globeVel = [0, 0];
+            updateGlobeZoomBadge();
             renderTournamentUI(); pushRoomState();
           } else {
             initStage3Bluff();
@@ -3525,51 +3884,89 @@
       }
 
       $('geoStatusText').textContent = state.mode === 'local'
-        ? `دور ${state.players[activeT].name}: لفّ الكرة وحط نقطتك!`
-        : 'لفّ الكرة الأرضية 3D واضغط على الدولة اللي تتوقعها!';
+        ? `دور ${state.players[activeT].name}: معك 15 ثانية تلف الكرة وتحط نقطتك!`
+        : 'معك 15 ثانية! لفّ الكرة وقرّب واضغط على الدولة اللي تتوقعها';
 
       box.innerHTML = `<button class="btn-primary" id="confirmGeoPinBtn" ${state.localGeoDraftPin ? '' : 'disabled'}>${state.localGeoDraftPin ? '📍 تأكيد النقطة المختارة' : 'اضغط على الكرة الأرضية لوضع نقطتك أولاً'}</button>`;
-      $('confirmGeoPinBtn').addEventListener('click', () => {
-        if (!state.localGeoDraftPin) return;
-        sfx.correct();
-        g.pins[activeT] = { ...state.localGeoDraftPin };
-        state.localGeoDraftPin = null;
-
-        if (state.mode === 'local' && g.localTurn === 'blue') {
-          g.localTurn = 'red';
-          renderTournamentUI();
-          return;
-        }
-
-        if (g.pins.blue && g.pins.red) {
-          g.revealed = true;
-          const loc = GEO_LOCATIONS[g.locIdx];
-          const bKm = haversineKm(g.pins.blue.lat, g.pins.blue.lon, loc.lat, loc.lon);
-          const rKm = haversineKm(g.pins.red.lat, g.pins.red.lon, loc.lat, loc.lon);
-          state.scores.blue.s2 += Math.round(500 * Math.exp(-bKm / 2200));
-          state.scores.red.s2 += Math.round(500 * Math.exp(-rKm / 2200));
-          sfx.win();
-        }
-        renderTournamentUI();
-        pushRoomState();
-      });
+      $('confirmGeoPinBtn').addEventListener('click', () => commitGeoPin(false));
     }
 
     /* ============================================================
-       STAGE 3: TRUTH OR BLUFF (2 Rounds, Exact User Rules)
+       STAGE 3: TRUTH OR BLUFF (2 Rounds • 15s Timer • Strict Similarity Check • Full Choice Reveal)
        ============================================================ */
+    function normArabic(str) {
+      return (str || '')
+        .trim()
+        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[^ء-ي0-9a-zA-Z\s]/g, ' ')
+        .replace(/(^|\s)ال/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = a[i - 1] === b[j - 1]
+            ? dp[i - 1][j - 1]
+            : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function isTooCloseToTruth(fakeRaw, correctRaw) {
+      const f = normArabic(fakeRaw);
+      const c = normArabic(correctRaw);
+      if (!f || !c) return false;
+      if (f === c) return true;
+      // Check without spaces as well (e.g. "نهرالدانوب" vs "نهر الدانوب")
+      const fCompact = f.replace(/\s+/g, '');
+      const cCompact = c.replace(/\s+/g, '');
+      if (fCompact === cCompact) return true;
+      if (/^\d+$/.test(fCompact) && /^\d+$/.test(cCompact)) return false;
+      // Substring containment (e.g. writing "برن سويسرا" when answer is "برن")
+      if (cCompact.length >= 2 && (fCompact.includes(cCompact) || cCompact.includes(fCompact))) return true;
+      // Edit distance check proportional to length
+      const maxLen = Math.max(fCompact.length, cCompact.length);
+      const dist = levenshtein(fCompact, cCompact);
+      if (maxLen <= 4 && dist <= 1) return true;
+      if (maxLen > 4 && dist <= Math.max(2, Math.floor(maxLen * 0.38))) return true;
+      // Word-level overlap check
+      const fWords = f.split(' ').filter(Boolean);
+      const cWords = c.split(' ').filter(Boolean);
+      if (cWords.length > 0 && fWords.length > 0) {
+        let matched = 0;
+        for (const cw of cWords) {
+          if (fWords.some(fw => fw === cw || (cw.length >= 3 && levenshtein(fw, cw) <= 1))) matched++;
+        }
+        if (matched / cWords.length >= 0.65) return true;
+      }
+      return false;
+    }
+
     function initStage3Bluff() {
       const qOrder = pickRandomIndices(BLUFF_BANK.length, 4);
       state.stage = 3;
       state.localCurtainDismissed = false;
+      state.lastBluffRenderKey = null;
+      state.bluffTimerKey = null;
       state.bluff = {
         round: 1,
-        half: 1, // 1: blue writes / red guesses -> 2: red writes / blue guesses
+        half: 1,
         qOrder,
         qIdx: qOrder[0],
         writer: 'blue',
         guesser: 'red',
-        phase: 'write', // 'write' | 'guess' | 'halfResult' | 'roundEnd'
+        phase: 'write',
         fakeText: '',
         options: [],
         pickedIdx: null,
@@ -3581,23 +3978,145 @@
       pushRoomState();
     }
 
+    function submitBluffText(fakeText) {
+      const b = state.bluff;
+      if (!b || b.phase !== 'write') return;
+      const qObj = BLUFF_BANK[b.qIdx];
+      stopBluffTimer();
+      b.fakeText = fakeText;
+      const opts = [
+        { text: qObj.correct, kind: 'correct' },
+        { text: fakeText, kind: 'bluff' },
+        { text: qObj.wrongs[0], kind: 'wrong' },
+        { text: qObj.wrongs[1], kind: 'wrong' }
+      ];
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      b.options = opts;
+      b.pickedIdx = null;
+      b.phase = 'guess';
+      state.localCurtainDismissed = false;
+      state.lastBluffRenderKey = null;
+      state.bluffTimerKey = null;
+      renderTournamentUI();
+      pushRoomState();
+    }
+
+    function submitBluffGuess(idx) {
+      const b = state.bluff;
+      if (!b || b.phase !== 'guess') return;
+      const qObj = BLUFF_BANK[b.qIdx];
+      stopBluffTimer();
+      b.pickedIdx = idx;
+      if (idx === -1) {
+        sfx.wrong();
+        b.lastMsg = `⏱️ انتهى وقت ${state.players[b.guesser].name} بدون اختيار! (0 نقاط)`;
+      } else {
+        const o = b.options[idx];
+        if (o && o.kind === 'correct') {
+          sfx.correct();
+          b.roundPts[b.guesser] += 2;
+          b.lastMsg = `✅ ذكي! ${state.players[b.guesser].name} اختار الإجابة الصحيحة «${qObj.correct}» وكسب +2 نقطة!`;
+        } else if (o && o.kind === 'bluff') {
+          sfx.wrong();
+          b.roundPts[b.guesser] -= 1;
+          b.roundPts[b.writer] += 2;
+          b.lastMsg = `😈 انخدع ${state.players[b.guesser].name} بكذبة ${state.players[b.writer].name} «${b.fakeText}»! (-1 للمخمّن و +2 للكاتب)`;
+        } else {
+          sfx.wrong();
+          b.lastMsg = `😅 ${state.players[b.guesser].name} اختار «${o ? o.text : ''}» (خيار خاطئ عادي — 0 نقاط)`;
+        }
+      }
+      b.phase = 'halfResult';
+      state.lastBluffRenderKey = null;
+      state.bluffTimerKey = null;
+      renderTournamentUI();
+      pushRoomState();
+    }
+
+    function startBluffPhaseTimer(phase, activeActor) {
+      const b = state.bluff;
+      if (!b || state.stage !== 3) { stopBluffTimer(); return; }
+      const key = `${b.round}_${b.half}_${phase}_${state.localCurtainDismissed ? 1 : 0}`;
+      if (state.bluffTimerKey !== key) {
+        state.bluffTimerKey = key;
+        state.bluffLocalDeadline = Date.now() + 15000;
+      }
+      const isMyAction = state.mode === 'local' || state.myTeam === activeActor;
+
+      const tickBluff = () => {
+        if (state.stage !== 3 || !state.bluff || state.bluff.phase !== phase) {
+          stopBluffTimer();
+          return;
+        }
+        const rem = Math.max(0, state.bluffLocalDeadline - Date.now());
+        const secs = Math.ceil(rem / 1000);
+        const pill = $('bluffTimerPill'), fill = $('bluffTimerFill');
+        if (pill && fill) {
+          pill.textContent = `⏱️ ${secs} ث`;
+          fill.style.width = ((rem / 15000) * 100).toFixed(1) + '%';
+          pill.className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+          fill.className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+        }
+        if (rem <= 0 && isMyAction) {
+          stopBluffTimer();
+          if (phase === 'write') {
+            const fallbacks = ['إجابة سريعة', 'غير معروف', 'خيار آخر', 'لا يوجد'];
+            const qObj = BLUFF_BANK[state.bluff.qIdx];
+            const safeFake = fallbacks.find(fb => !isTooCloseToTruth(fb, qObj.correct)) || 'إجابة تلقائية';
+            submitBluffText(safeFake);
+          } else if (phase === 'guess') {
+            submitBluffGuess(-1);
+          }
+        }
+      };
+
+      stopBluffTimer();
+      tickBluff();
+      state.bluffTimerInterval = setInterval(tickBluff, 150);
+    }
+
     function renderStage3Bluff() {
       const b = state.bluff;
       if (!b) return;
       const qObj = BLUFF_BANK[b.qIdx];
       const box = $('bluffBody');
-      $('bluffRoundBadge').textContent = `الجولة ${b.round} / 2 • نقاط الجولة (${state.players.blue.name}: ${b.roundPts.blue} | ${state.players.red.name}: ${b.roundPts.red})`;
+      $('bluffRoundBadge').textContent = `الجولة ${b.round} / 2 • (${state.players.blue.name}: ${b.roundPts.blue} | ${state.players.red.name}: ${b.roundPts.red})`;
+
+      const renderKey = `${b.round}_${b.half}_${b.phase}_${b.pickedIdx}_${state.localCurtainDismissed ? 1 : 0}`;
+      // Never wipe active input while user is typing during background polls
+      if (state.lastBluffRenderKey === renderKey && box.innerHTML.trim() !== '') {
+        return;
+      }
+      state.lastBluffRenderKey = renderKey;
+
+      const timerHtml = `
+        <div class="q-timer-wrap">
+          <div class="q-timer-row"><span>الوقت المتبقي</span><span class="q-timer-pill" id="bluffTimerPill">⏱️ 15 ث</span></div>
+          <div class="q-timer-track"><div class="q-timer-fill" id="bluffTimerFill"></div></div>
+        </div>
+      `;
 
       if (b.phase === 'write') {
         const isWriter = state.mode === 'local' || state.myTeam === b.writer;
-        $('bluffStatusText').textContent = `🎭 دور ${state.players[b.writer].name} يكتب كذبة مقنعة!`;
+        $('bluffStatusText').textContent = `🎭 دور ${state.players[b.writer].name} يكتب كذبة خلال 15 ثانية!`;
 
         if (!isWriter) {
-          box.innerHTML = `<div class="q-empty"><div class="q-empty-icon">🤫</div><h3>بانتظار خدعة ${state.players[b.writer].name}...</h3><p>خصمك الآن يقرأ السؤال ويكتب جواب كذب عشان يخدعك، استعد!</p></div>`;
+          box.innerHTML = `
+            ${timerHtml}
+            <div class="q-empty">
+              <div class="q-empty-icon">🤫</div>
+              <h3>بانتظار خدعة ${state.players[b.writer].name}...</h3>
+              <p>خصمك الآن يكتب جواب كذب خلال 15 ثانية عشان يخدعك، استعد!</p>
+            </div>`;
+          startBluffPhaseTimer('write', b.writer);
           return;
         }
 
         if (state.mode === 'local' && !state.localCurtainDismissed) {
+          stopBluffTimer();
           box.innerHTML = `
             <div class="privacy-curtain">
               <div style="font-size:2rem;">🙈</div>
@@ -3605,51 +4124,76 @@
               <p style="font-size:0.86rem; color:var(--muted);">لا تطالع الشاشة يا ${state.players[b.guesser].name}! الجواب الصحيح سيظهر الآن للكاتب فقط.</p>
               <button class="btn-primary" id="dismissCurtainBtn" style="max-width:260px;">أنا ${state.players[b.writer].name} — اعرض السؤال</button>
             </div>`;
-          $('dismissCurtainBtn').addEventListener('click', () => { sfx.click(); state.localCurtainDismissed = true; renderStage3Bluff(); });
+          $('dismissCurtainBtn').addEventListener('click', () => {
+            sfx.click();
+            state.localCurtainDismissed = true;
+            state.lastBluffRenderKey = null;
+            renderStage3Bluff();
+          });
           return;
         }
 
         box.innerHTML = `
+          ${timerHtml}
           <div class="q-text-box">${qObj.q}</div>
           <div class="truth-reveal">✅ الجواب الصحيح هو: ${qObj.correct}</div>
-          <input type="text" id="bluffFakeInput" class="text-input" maxlength="45" placeholder="اكتب جواب كذب مقنع يخدع خصمك..." autocomplete="off" />
+          <input type="text" id="bluffFakeInput" class="text-input" maxlength="45" placeholder="اكتب جواب كذب مختلف تماماً عن الصحيح..." autocomplete="off" />
           <div class="error-msg" id="bluffErr"></div>
           <button class="btn-primary" id="submitBluffBtn">إرسال الكذبة لخصمك 🎭</button>
         `;
-        $('submitBluffBtn').addEventListener('click', () => {
-          const fake = $('bluffFakeInput').value.trim();
-          if (fake.length < 1) { sfx.wrong(); $('bluffErr').textContent = 'اكتب كذبة أولاً!'; return; }
-          if (fake === qObj.correct) { sfx.wrong(); $('bluffErr').textContent = 'لا تكتب الجواب الصحيح! اكتب كذبة مختلفة.'; return; }
+        const fakeInput = $('bluffFakeInput');
+        const trySubmitBluff = () => {
+          const fake = fakeInput.value.trim();
+          if (fake.length < 1) {
+            sfx.wrong();
+            $('bluffErr').textContent = 'اكتب كذبة أولاً!';
+            return;
+          }
+          if (isTooCloseToTruth(fake, qObj.correct)) {
+            sfx.wrong();
+            $('bluffErr').textContent = '❌ إجابتك قريبة جداً من الإجابة الصحيحة! لا تقدر تستخدمها، يجب أن تكتب إجابة مختلفة.';
+            return;
+          }
           sfx.click();
-          b.fakeText = fake;
-          const opts = [
-            { text: qObj.correct, kind: 'correct' },
-            { text: fake, kind: 'bluff' },
-            { text: qObj.wrongs[0], kind: 'wrong' },
-            { text: qObj.wrongs[1], kind: 'wrong' }
-          ];
-          for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-          b.options = opts;
-          b.phase = 'guess';
-          state.localCurtainDismissed = false;
-          renderTournamentUI();
-          pushRoomState();
-        });
+          submitBluffText(fake);
+        };
+        $('submitBluffBtn').addEventListener('click', trySubmitBluff);
+        fakeInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); trySubmitBluff(); } });
+        setTimeout(() => fakeInput.focus(), 40);
+        startBluffPhaseTimer('write', b.writer);
         return;
       }
 
       if (b.phase === 'guess') {
         const isGuesser = state.mode === 'local' || state.myTeam === b.guesser;
-        $('bluffStatusText').textContent = `🤔 دور ${state.players[b.guesser].name} يكتشف الجواب الصحيح!`;
+        $('bluffStatusText').textContent = `🤔 دور ${state.players[b.guesser].name} يختار خلال 15 ثانية!`;
 
         if (!isGuesser) {
-          box.innerHTML = `<div class="q-empty"><div class="q-empty-icon">👀</div><h3>كذبتك «${b.fakeText}» وصلت!</h3><p>بانتظار ${state.players[b.guesser].name} يختار من الخيارات الأربعة...</p></div>`;
+          // Writer watches the exact 4 options while guesser chooses!
+          box.innerHTML = `
+            ${timerHtml}
+            <div class="q-text-box">${qObj.q}</div>
+            <div class="q-feedback warn">👀 بانتظار ${state.players[b.guesser].name} يختار من الخيارات الأربعة أدناه...</div>
+            <div class="bluff-reveal-list">
+              ${b.options.map((o, i) => `
+                <div class="bluff-reveal-item ${o.kind === 'correct' ? 'is-correct' : o.kind === 'bluff' ? 'is-bluff' : ''}">
+                  <span><strong>${i + 1}.</strong> ${o.text}</span>
+                  <div class="bluff-tags">
+                    ${o.kind === 'correct' ? '<span class="b-tag truth">✅ الصحيح</span>' : ''}
+                    ${o.kind === 'bluff' ? '<span class="b-tag bluff">🎭 كذبتك</span>' : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          startBluffPhaseTimer('guess', b.guesser);
           return;
         }
 
         box.innerHTML = `
+          ${timerHtml}
           <div class="q-text-box">${qObj.q}</div>
-          <p style="font-size:0.84rem; color:var(--muted); font-weight:700;">احذر! واحد من الخيارات هو كذبة ${state.players[b.writer].name} (الصح: +2 | الكذبة: -1 لك و+2 لخصمك | غيرها: 0)</p>
+          <p style="font-size:0.82rem; color:var(--muted); font-weight:700;">الصح: +2 • كذبة ${state.players[b.writer].name}: -1 لك و+2 له • غيرها: 0</p>
           <div class="options-list" id="bluffOptsList"></div>
         `;
         const list = $('bluffOptsList');
@@ -3658,36 +4202,39 @@
           btn.type = 'button';
           btn.className = 'opt-btn';
           btn.innerHTML = `<span class="opt-num">${idx + 1}</span><span>${o.text}</span>`;
-          btn.addEventListener('click', () => {
-            b.pickedIdx = idx;
-            if (o.kind === 'correct') {
-              sfx.correct();
-              b.roundPts[b.guesser] += 2;
-              b.lastMsg = `✅ ذكي! اختار الجواب الصحيح «${qObj.correct}» وكسب +2 نقطة!`;
-            } else if (o.kind === 'bluff') {
-              sfx.wrong();
-              b.roundPts[b.guesser] -= 1;
-              b.roundPts[b.writer] += 2;
-              b.lastMsg = `😈 انخدع بكذبة ${state.players[b.writer].name} «${b.fakeText}»! (-1 للمخمّن و +2 للكاتب)`;
-            } else {
-              sfx.wrong();
-              b.lastMsg = `😅 اختار خياراً خاطئاً عادياً (0 نقاط) — الجواب الصحيح كان «${qObj.correct}»`;
-            }
-            b.phase = 'halfResult';
-            renderTournamentUI();
-            pushRoomState();
-          });
+          btn.addEventListener('click', () => submitBluffGuess(idx));
           list.appendChild(btn);
         });
+        startBluffPhaseTimer('guess', b.guesser);
         return;
       }
 
       if (b.phase === 'halfResult') {
-        $('bluffStatusText').textContent = 'نتيجة الدور';
+        stopBluffTimer();
+        const guesserName = state.players[b.guesser].name;
+        const writerName = state.players[b.writer].name;
+        $('bluffStatusText').textContent = '📊 كشف الاختيار والنتيجة';
         box.innerHTML = `
           <div class="q-text-box">${qObj.q}</div>
-          <div class="q-feedback warn" style="padding:12px;">${b.lastMsg}</div>
-          <div class="truth-reveal">✅ الصح: ${qObj.correct} &nbsp;|&nbsp; 🎭 كذبة ${state.players[b.writer].name}: ${b.fakeText}</div>
+          <div class="q-feedback ${b.pickedIdx !== null && b.options[b.pickedIdx] && b.options[b.pickedIdx].kind === 'correct' ? 'ok' : 'warn'}" style="padding:11px;">${b.lastMsg}</div>
+          <div class="bluff-reveal-list">
+            ${b.options.map((o, i) => {
+              const isPicked = b.pickedIdx === i;
+              const cls = o.kind === 'correct'
+                ? 'is-correct'
+                : (o.kind === 'bluff' ? 'is-bluff' : (isPicked ? 'is-picked-wrong' : ''));
+              return `
+                <div class="bluff-reveal-item ${cls}">
+                  <span><strong>${i + 1}.</strong> ${o.text}</span>
+                  <div class="bluff-tags">
+                    ${isPicked ? `<span class="b-tag picked">👈 اختيار ${guesserName}</span>` : ''}
+                    ${o.kind === 'correct' ? '<span class="b-tag truth">✅ الإجابة الصحيحة</span>' : ''}
+                    ${o.kind === 'bluff' ? `<span class="b-tag bluff">🎭 كذبة ${writerName}</span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
           <button class="btn-primary" id="bluffNextHalfBtn">${b.half === 1 ? '🔄 تبادل الأدوار الآن' : '📊 عرض نتيجة الجولة'}</button>
         `;
         $('bluffNextHalfBtn').addEventListener('click', () => {
@@ -3701,17 +4248,18 @@
             b.phase = 'write';
             b.fakeText = '';
             b.options = [];
+            b.pickedIdx = null;
             state.localCurtainDismissed = false;
           } else {
-            // End of round: higher points wins round; tie doesn't count!
             if (b.roundPts.blue > b.roundPts.red) b.roundsWon.blue++;
             else if (b.roundPts.red > b.roundPts.blue) b.roundsWon.red++;
-            // Add tournament points
             state.scores.blue.s3 += Math.max(0, b.roundPts.blue) * 150 + (b.roundPts.blue > b.roundPts.red ? 250 : 0);
             state.scores.red.s3 += Math.max(0, b.roundPts.red) * 150 + (b.roundPts.red > b.roundPts.blue ? 250 : 0);
             b.phase = 'roundEnd';
             sfx.win();
           }
+          state.lastBluffRenderKey = null;
+          state.bluffTimerKey = null;
           renderTournamentUI();
           pushRoomState();
         });
@@ -3719,6 +4267,7 @@
       }
 
       if (b.phase === 'roundEnd') {
+        stopBluffTimer();
         const winnerTxt = b.roundPts.blue > b.roundPts.red
           ? `🏆 فاز ${state.players.blue.name} بالجولة ${b.round}!`
           : b.roundPts.red > b.roundPts.blue
@@ -3744,7 +4293,10 @@
             b.roundPts = { blue: 0, red: 0 };
             b.fakeText = '';
             b.options = [];
+            b.pickedIdx = null;
             state.localCurtainDismissed = false;
+            state.lastBluffRenderKey = null;
+            state.bluffTimerKey = null;
             renderTournamentUI();
             pushRoomState();
           } else {
@@ -3755,35 +4307,8 @@
     }
 
     /* ============================================================
-       STAGE 4: 30-SECOND BIDDING CHALLENGE (2 Rounds + Fuzzy Spelling)
+       STAGE 4: 30-SECOND BIDDING CHALLENGE (2 Rounds • Firebase-Safe • Zero Focus Loss)
        ============================================================ */
-    function normArabic(str) {
-      return (str || '')
-        .trim()
-        .replace(/[\u064B-\u065F\u0670]/g, '')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي')
-        .replace(/^ال/, '')
-        .replace(/\s+/g, ' ')
-        .toLowerCase();
-    }
-
-    function levenshtein(a, b) {
-      const m = a.length, n = b.length;
-      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          dp[i][j] = a[i - 1] === b[j - 1]
-            ? dp[i - 1][j - 1]
-            : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-        }
-      }
-      return dp[m][n];
-    }
-
     function fuzzyMatchesEntry(inputNorm, dictList) {
       for (const word of dictList) {
         const wNorm = normArabic(word);
@@ -3798,11 +4323,13 @@
       const order = pickRandomIndices(BID_CATEGORIES.length, 2);
       state.stage = 4;
       state.localBidInputVal = 3;
+      state.lastBidRenderKey = null;
+      state.bidTimerKey = null;
       state.bid = {
         round: 1,
         order,
         catIdx: order[0],
-        phase: 'bid', // 'bid' | 'play' | 'result'
+        phase: 'bid',
         turn: 'blue',
         currentBid: 0,
         bidder: null,
@@ -3817,19 +4344,40 @@
       pushRoomState();
     }
 
-    function stopBidTimer() { clearInterval(state.bidTimerInterval); state.bidTimerInterval = null; }
+    function updateBidChipsInPlace() {
+      const bd = state.bid;
+      if (!bd) return;
+      const answers = Array.isArray(bd.answers) ? bd.answers : [];
+      const countEl = $('bidCountLabel');
+      const chipsEl = $('bidAnsChips');
+      if (countEl) countEl.textContent = `المطلوب: ${answers.length} / ${bd.currentBid}`;
+      if (chipsEl) {
+        chipsEl.innerHTML = answers.length
+          ? answers.map(a => `<span class="ans-chip">✓ ${a}</span>`).join('')
+          : '<span style="color:var(--muted); font-size:0.82rem; margin:auto;">الإجابات المقبولة تظهر هنا...</span>';
+      }
+    }
 
     function renderStage4Bid() {
       const bd = state.bid;
       if (!bd) return;
-      const cat = BID_CATEGORIES[bd.catIdx];
+      // Guarantee arrays even when Firebase omits empty arrays
+      if (!Array.isArray(bd.answers)) bd.answers = [];
+      if (!Array.isArray(bd.normUsed)) bd.normUsed = [];
+
+      const cat = BID_CATEGORIES[bd.catIdx] || BID_CATEGORIES[0];
       const box = $('bidBody');
       $('bidRoundBadge').textContent = `الجولة ${bd.round} / 2`;
 
       if (bd.phase === 'bid') {
+        stopBidTimer();
         const myTurn = state.mode === 'local' || state.myTeam === bd.turn;
-        const minBid = Math.max(2, bd.currentBid + 1);
+        const minBid = Math.max(2, (bd.currentBid || 0) + 1);
         if (state.localBidInputVal < minBid) state.localBidInputVal = minBid;
+
+        const renderKey = `bid_${bd.round}_${bd.turn}_${bd.currentBid}`;
+        if (state.lastBidRenderKey === renderKey && box.innerHTML.trim() !== '') return;
+        state.lastBidRenderKey = renderKey;
 
         $('bidStatusText').textContent = `🔥 المزايدة الآن عند ${state.players[bd.turn].name}`;
         box.innerHTML = `
@@ -3872,17 +4420,20 @@
             bd.bidder = bd.turn;
             bd.turn = bd.turn === 'blue' ? 'red' : 'blue';
             state.localBidInputVal = bd.currentBid + 1;
+            state.lastBidRenderKey = null;
             renderTournamentUI();
             pushRoomState();
           });
           $('challengeBidBtn').addEventListener('click', () => {
-            if (bd.currentBid === 0) return;
+            if (!bd.currentBid) return;
             sfx.match();
             bd.challenger = bd.turn;
             bd.phase = 'play';
             bd.deadline = Date.now() + 30000;
             bd.answers = [];
             bd.normUsed = [];
+            state.lastBidRenderKey = null;
+            state.bidTimerKey = null;
             renderTournamentUI();
             pushRoomState();
           });
@@ -3894,68 +4445,83 @@
         const isBidder = state.mode === 'local' || state.myTeam === bd.bidder;
         $('bidStatusText').textContent = `⏱️ ${state.players[bd.bidder].name} لازم يذكر ${bd.currentBid} خلال 30 ثانية!`;
 
+        const playKey = `play_${bd.round}_${bd.bidder}_${bd.currentBid}_${isBidder ? 1 : 0}`;
+        // If already rendered for this play session, only update chips & count in-place so typing never loses focus!
+        if (state.lastBidRenderKey === playKey && $('bidAnsChips')) {
+          updateBidChipsInPlace();
+          return;
+        }
+        state.lastBidRenderKey = playKey;
+
         box.innerHTML = `
           <div class="cat-banner">
-            <small>المطلوب: ${bd.answers.length} / ${bd.currentBid}</small>
+            <small id="bidCountLabel">المطلوب: ${bd.answers.length} / ${bd.currentBid}</small>
             <h2>${cat.title}</h2>
           </div>
           <div class="q-timer-wrap" style="margin-bottom:10px;">
             <div class="q-timer-row"><span>الوقت المتبقي</span><span class="q-timer-pill" id="bidTimerPill">⏱️ 30 ث</span></div>
             <div class="q-timer-track"><div class="q-timer-fill" id="bidTimerFill"></div></div>
           </div>
-          <div class="answers-chips" id="bidAnsChips">
-            ${bd.answers.length ? bd.answers.map(a => `<span class="ans-chip">✓ ${a}</span>`).join('') : '<span style="color:var(--muted); font-size:0.82rem; margin:auto;">الإجابات المقبولة تظهر هنا...</span>'}
-          </div>
+          <div class="answers-chips" id="bidAnsChips"></div>
           ${isBidder ? `
             <div class="chat-input-row">
-              <input type="text" id="bidAnswerInput" class="text-input" style="margin:0;" maxlength="36" placeholder="اكتب الإجابة واضغط Enter..." autocomplete="off" />
+              <input type="text" id="bidAnswerInput" class="text-input" style="margin:0;" maxlength="36" placeholder="اكتب الإجابة واضغط إضافة أو Enter..." autocomplete="off" />
               <button type="button" id="bidSubmitAnsBtn" class="btn-primary" style="width:auto; padding:11px 18px;">إضافة</button>
             </div>
             <div class="error-msg" id="bidAnsErr" style="margin-top:6px;"></div>
           ` : `<div class="q-feedback warn">👀 راقب ${state.players[bd.bidder].name} وهو يحاول يجمع ${bd.currentBid} إجابات!</div>`}
         `;
+        updateBidChipsInPlace();
 
         if (isBidder) {
           const inp = $('bidAnswerInput');
-          inp.focus();
+          setTimeout(() => inp.focus(), 40);
           const submitAns = () => {
+            if (!state.bid || state.bid.phase !== 'play') return;
+            if (!Array.isArray(state.bid.answers)) state.bid.answers = [];
+            if (!Array.isArray(state.bid.normUsed)) state.bid.normUsed = [];
             const raw = inp.value.trim();
             const norm = normArabic(raw);
             if (norm.length < 2) { $('bidAnsErr').textContent = 'اكتب كلمة واضحة!'; return; }
             const matchedCanonical = fuzzyMatchesEntry(norm, cat.dict);
             const key = matchedCanonical ? normArabic(matchedCanonical) : norm;
 
-            // Prevent duplicates (including fuzzy duplicates)
-            const isDup = bd.normUsed.some(u => u === key || levenshtein(u, key) <= 1);
+            const isDup = state.bid.normUsed.some(u => u === key || levenshtein(u, key) <= 1);
             if (isDup) {
               sfx.wrong();
               $('bidAnsErr').textContent = 'ذكرت هذي الإجابة قبل شوي!';
               inp.value = '';
+              inp.focus();
               return;
             }
 
-            // Generous fuzzy acceptance: accept dictionary fuzzy match OR any clean unique Arabic word >= 2 chars (so minor typos or valid extra items always count!)
             sfx.correct();
-            bd.answers.push(matchedCanonical || raw);
-            bd.normUsed.push(key);
+            state.bid.answers.push(matchedCanonical || raw);
+            state.bid.normUsed.push(key);
             inp.value = '';
             $('bidAnsErr').textContent = '';
 
-            if (bd.answers.length >= bd.currentBid) {
-              finishBidRound(bd.bidder, `🔥 كفو! نجح ${state.players[bd.bidder].name} وذكر ${bd.currentBid} إجابات قبل انتهاء الوقت (+500 نقطة)!`);
+            if (state.bid.answers.length >= state.bid.currentBid) {
+              finishBidRound(state.bid.bidder, `🔥 كفو! نجح ${state.players[state.bid.bidder].name} وذكر ${state.bid.currentBid} إجابات قبل انتهاء الوقت (+500 نقطة)!`);
               return;
             }
-            renderStage4Bid();
+            updateBidChipsInPlace();
+            inp.focus();
             pushRoomState();
           };
           $('bidSubmitAnsBtn').addEventListener('click', submitAns);
           inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitAns(); } });
         }
 
-        // Start 30-second countdown
+        // Clock-skew-proof 30-second countdown per device
+        if (state.bidTimerKey !== playKey) {
+          state.bidTimerKey = playKey;
+          state.bidLocalDeadline = Date.now() + 30000;
+        }
         const tickBid = () => {
           if (state.stage !== 4 || !state.bid || state.bid.phase !== 'play') { stopBidTimer(); return; }
-          const rem = Math.max(0, (state.bid.deadline || 0) - Date.now());
+          const diff = state.bidLocalDeadline - Date.now();
+          const rem = Math.max(0, diff);
           const secs = Math.ceil(rem / 1000);
           const pill = $('bidTimerPill'), fill = $('bidTimerFill');
           if (pill && fill) {
@@ -3964,19 +4530,27 @@
             pill.className = 'q-timer-pill' + (secs <= 6 ? ' danger' : secs <= 12 ? ' warn' : '');
             fill.className = 'q-timer-fill' + (secs <= 6 ? ' danger' : secs <= 12 ? ' warn' : '');
           }
-          if (rem <= 0) {
+          // Bidder ends immediately at 0s; challenger acts as safety fallback at -2.5s so game never hangs
+          const canEndNow = (diff <= 0 && (state.mode === 'local' || state.myTeam === state.bid.bidder))
+            || (diff <= -2500 && state.mode === 'online' && state.myTeam === state.bid.challenger);
+          if (canEndNow) {
             stopBidTimer();
-            if (state.mode === 'local' || state.myTeam === state.bid.bidder) {
-              finishBidRound(state.bid.challenger, `⏱️ انتهى الوقت! ذكر ${state.bid.answers.length} فقط من ${state.bid.currentBid} — فاز ${state.players[state.bid.challenger].name} (+500 نقطة)!`);
-            }
+            const countNow = Array.isArray(state.bid.answers) ? state.bid.answers.length : 0;
+            finishBidRound(state.bid.challenger, `⏱️ انتهى الوقت! ذكر ${countNow} فقط من ${state.bid.currentBid} — فاز ${state.players[state.bid.challenger].name} (+500 نقطة)!`);
           }
         };
-        stopBidTimer(); tickBid();
-        state.bidTimerInterval = setInterval(tickBid, 200);
+        stopBidTimer();
+        tickBid();
+        state.bidTimerInterval = setInterval(tickBid, 150);
         return;
       }
 
       if (bd.phase === 'result') {
+        stopBidTimer();
+        const resKey = `res_${bd.round}_${bd.winner}`;
+        if (state.lastBidRenderKey === resKey && box.innerHTML.trim() !== '') return;
+        state.lastBidRenderKey = resKey;
+
         $('bidStatusText').textContent = `انتهت الجولة ${bd.round} من تحدي الـ 30 ثانية`;
         box.innerHTML = `
           <div class="q-feedback ok" style="padding:14px; margin-bottom:12px;">${bd.msg}</div>
@@ -3987,6 +4561,8 @@
           sfx.click();
           if (bd.round < 2) {
             state.localBidInputVal = 3;
+            state.lastBidRenderKey = null;
+            state.bidTimerKey = null;
             state.bid = { round: 2, order: bd.order, catIdx: bd.order[1], phase: 'bid', turn: 'red', currentBid: 0, bidder: null, challenger: null, deadline: null, answers: [], normUsed: [], winner: null, msg: '' };
             renderTournamentUI();
             pushRoomState();
@@ -4008,6 +4584,8 @@
       state.bid.winner = winnerTeam;
       state.bid.msg = msg;
       state.scores[winnerTeam].s4 += 500;
+      state.lastBidRenderKey = null;
+      state.bidTimerKey = null;
       sfx.win();
       renderTournamentUI();
       pushRoomState();
