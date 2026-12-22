@@ -441,14 +441,14 @@
     .globe-box {
       position: relative; width: 100%; max-width: 500px; margin: 0 auto 12px;
       border-radius: 22px;
-      background: radial-gradient(circle at 50% 42%, #EFF6FF 0%, #DBEAFE 55%, #BFDBFE 100%);
-      border: 2px solid #93C5FD;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16), inset 0 0 28px rgba(255, 255, 255, 0.65);
+      background: radial-gradient(circle at 50% 42%, #F0F9FF 0%, #E0F2FE 55%, #BAE6FD 100%);
+      border: 2px solid #7DD3FC;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.18), inset 0 0 28px rgba(255, 255, 255, 0.75);
       overflow: hidden; touch-action: none;
     }
     body.dark .globe-box {
-      background: radial-gradient(circle at 50% 42%, #1E3A8A 0%, #172554 65%, #0F172A 100%);
-      border-color: #3B82F6;
+      background: radial-gradient(circle at 50% 42%, #0284C7 0%, #0369A1 60%, #0C4A6E 100%);
+      border-color: #38BDF8;
       box-shadow: 0 14px 34px rgba(15, 23, 42, 0.5);
     }
     #globeCanvas { width: 100%; height: 360px; display: block; cursor: grab; }
@@ -464,19 +464,19 @@
     }
     .globe-btn {
       width: 34px; height: 34px; border-radius: 10px; border: 1px solid #BFDBFE;
-      background: #EFF6FF; color: #1D4ED8; font-size: 1.05rem; font-weight: 900;
+      background: #F0F9FF; color: #0284C7; font-size: 1.05rem; font-weight: 900;
       cursor: pointer; display: grid; place-items: center; transition: background 0.14s ease;
     }
-    .globe-btn:hover { background: #2563EB; color: #fff; border-color: #2563EB; }
+    .globe-btn:hover { background: #0EA5E9; color: #fff; border-color: #0EA5E9; }
     body.dark .globe-btn { background: #1E3A8A; color: #EFF6FF; border-color: #3B82F6; }
     .globe-zoom-badge {
-      font-size: 0.74rem; font-weight: 900; color: #1D4ED8; padding: 0 6px;
+      font-size: 0.74rem; font-weight: 900; color: #0284C7; padding: 0 6px;
       font-variant-numeric: tabular-nums; min-width: 38px; text-align: center;
     }
     body.dark .globe-zoom-badge { color: #93C5FD; }
     .globe-hint {
       position: absolute; top: 10px; left: 10px; background: rgba(255, 255, 255, 0.88);
-      color: #1E3A8A; border: 1px solid #BFDBFE;
+      color: #0369A1; border: 1px solid #7DD3FC;
       padding: 4px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 800;
       backdrop-filter: blur(6px); pointer-events: none;
     }
@@ -794,7 +794,7 @@
             <div class="q-timer-wrap" id="geoTimerWrap" style="margin-bottom:10px;">
               <div class="q-timer-row">
                 <span>وقت اختيار الموقع</span>
-                <span class="q-timer-pill" id="geoTimerPill">⏱️ 15 ث</span>
+                <span class="q-timer-pill" id="geoTimerPill">⏱️ 60 ث</span>
               </div>
               <div class="q-timer-track"><div class="q-timer-fill" id="geoTimerFill"></div></div>
             </div>
@@ -854,7 +854,7 @@
             <div class="q-empty" id="qEmptyState">
               <div class="q-empty-icon">❓</div>
               <h3>اختر أي حرف للبدء</h3>
-              <p style="font-size:0.86rem; color:var(--muted);">اضغط على أي خلية غير ملوّنة ليظهر السؤال مع مؤقّت 15 ثانية و4 خيارات.</p>
+              <p style="font-size:0.86rem; color:var(--muted);">اضغط على أي خلية غير ملوّنة ليظهر السؤال مع مؤقّت دقيقة (60 ثانية) و4 خيارات.</p>
             </div>
             <div class="q-active" id="qActiveState">
               <div class="q-top">
@@ -864,7 +864,7 @@
               <div class="q-timer-wrap">
                 <div class="q-timer-row">
                   <span>الوقت المتبقي</span>
-                  <span class="q-timer-pill" id="qTimerPill">⏱️ 15 ث</span>
+                  <span class="q-timer-pill" id="qTimerPill">⏱️ 60 ث</span>
                 </div>
                 <div class="q-timer-track"><div class="q-timer-fill" id="qTimerFill"></div></div>
               </div>
@@ -917,6 +917,18 @@
         <button class="btn-primary" id="confirmLocalBtn">ابدأ البطولة المحلية</button>
         <button class="btn-secondary" id="closeLocalBtn">إلغاء</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Stage Transition Modal -->
+  <div class="modal-backdrop" id="stageTransitionModal">
+    <div class="card modal-card">
+      <div style="font-size:2.8rem; margin-bottom:8px;" id="transStageIcon">🌍</div>
+      <div class="pill-badge" id="transStageBadge">المرحلة التالية</div>
+      <h3 style="font-size:1.05rem; color:var(--muted); font-weight:800; margin-bottom:6px;">سوف ننتقل إلى اللعبة التي بعدها</h3>
+      <h2 id="transStageTitle" style="font-size:1.55rem; font-weight:900; color:var(--purple); margin-bottom:8px;">جيو جيسر 3D</h2>
+      <p id="transStageDesc" style="color:var(--muted); font-size:0.9rem; font-weight:700; margin-bottom:18px;"></p>
+      <button class="btn-primary" id="transStageOkBtn" style="font-size:1.08rem;">حسناً 👍</button>
     </div>
   </div>
 
@@ -2530,16 +2542,17 @@
     ];
 
     const BID_CATEGORIES = [
-      { title: 'دول عربية تبدأ بحرف الميم', dict: ['مصر','مغرب','موريتانيا','مملكة العربية السعودية'] },
-      { title: 'مدن ومعالم في سويسرا والنمسا', dict: ['زيورخ','جنيف','برن','انترلاكن','لوزيرن','لوزان','بازل','لوتيربرونين','زيرمات','دافوس','غريندلوالد','مونترو','فيينا','سالزبورغ','انسبروك','زيلامسي','كابرون','هالشتات','جراتس','لينز','كريمل','تيرول','ماترهورن','دانوب','راين'] },
-      { title: 'مدن سعودية', dict: ['رياض','جدة','مكة','مدينة','دمام','خبر','ابها','طائف','تبوك','حائل','بريدة','عنيزة','جازان','نجران','باحة','ينبع','جبيل','احساء','هفوف','علا','عرعر','سكاكا','خميس مشيط','قطيف','خرج'] },
-      { title: 'دول أوروبية', dict: ['سويسرا','نمسا','فرنسا','المانيا','ايطاليا','اسبانيا','برتغال','بريطانيا','هولندا','بلجيكا','سويد','نرويج','فنلندا','دنمارك','بولندا','يونان','تركيا','كرواتيا','سلوفينيا','تشيك','المجر','هنغاريا','رومانيا','ايرلندا','ايسلندا'] },
-      { title: 'عواصم عربية', dict: ['رياض','قاهرة','ابوظبي','دوحة','منامة','مسقط','كويت','عمان','دمشق','بيروت','بغداد','صنعاء','خرطوم','طرابلس','تونس','جزائر','رباط','نواكشوط','مقديشو','جيبوتي','قدس'] },
-      { title: 'فواكه', dict: ['تفاح','موز','برتقال','عنب','فراولة','مانجو','بطيخ','شمام','كيوي','اناناس','رمان','خوخ','مشمش','كمثرى','تين','تمر','كرز','توت','ليمون','جوافة','افوكادو','بابايا','نكتارين'] },
-      { title: 'أكلات سعودية وخليجية', dict: ['كبسة','مندي','مضبي','مظبي','مضغوط','حنيذ','جريش','قرصان','مرقوق','سليق','مطبق','معصوب','عريكة','هريس','مجبوس','مقلوبة','كليجا','حنيني','مراصيع','ثريد','مفطح','مشبوس','لقيمات'] },
-      { title: 'حيوانات مفترسة', dict: ['اسد','نمر','فهد','ذئب','دب','تمساح','قرش','ضبع','ثعلب','صقر','نسر','عقاب','افعى','ثعبان','وشق','جاكوار','بوما','كومودو','بومة','غرير'] },
-      { title: 'أندية كرة قدم عالمية وعربية', dict: ['هلال','نصر','اتحاد','اهلي','شباب','اتفاق','ريال مدريد','برشلونة','ليفربول','ارسنال','تشيلسي','مانشستر سيتي','مانشستر يونايتد','بايرن ميونخ','باريس','يوفنتوس','ميلان','انتر','نابولي','بروسيا دورتموند','زمالك','اتلتيكو'] },
-      { title: 'ألوان', dict: ['احمر','ازرق','اخضر','اصفر','اسود','ابيض','بنفسجي','برتقالي','وردي','بني','رمادي','سماوي','ذهبي','فضي','كحلي','بيج','عنابي','فيروزي','زيتوني','تركواز'] }
+      { title: 'دول عربية تبدأ بحرف الميم', dict: ['مصر','المغرب','موريتانيا','المملكة العربية السعودية','المملكة'] },
+      { title: 'مدن ومعالم في سويسرا والنمسا', dict: ['زيورخ','جنيف','برن','إنترلاكن','انترلاكن','لوزيرن','لوسيرن','لوزان','بازل','لوتيربرونين','لوتربرونن','زيرمات','دافوس','غريندلوالد','مونترو','لوغانو','سانت موريتز','فيينا','سالزبورغ','سالزبورج','إنسبروك','انسبروك','زيلامسي','زيل أم سي','كابرون','هالشتات','غراتس','جراتس','لينز','كريمل','تيرول','ماترهورن','يونغفراو','بحيرة برينز','بحيرة ثون','الدانوب','نهر الدانوب','الراين','نهر الراين','شلالات الراين','بادن','سانت غالن','فينترتور','كلاغنفورت','بريغنز'] },
+      { title: 'مدن سعودية', dict: ['الرياض','جدة','مكة','مكة المكرمة','المدينة','المدينة المنورة','الدمام','الخبر','الظهران','أبها','الطائف','تبوك','حائل','بريدة','عنيزة','جازان','جيزان','نجران','الباحة','ينبع','الجبيل','الأحساء','الهفوف','العلا','عرعر','سكاكا','خميس مشيط','القطيف','الخرج','الرس','المجمعة','شقراء','الدوادمي','الزلفي','بيشة','القنفذة','رابغ','حفر الباطن','الخفجي','رفحاء','طريف','القريات','ضباء','أملج','الوجه','محايل','النماص','صبيا','أبو عريش','شرورة','وادي الدواسر','الأفلاج','حوطة بني تميم','سيهات','صفوى','تاروت','رأس تنورة','بقيق','النعيرية','عفيف','تربة','رنية','الخرمة','الليث','بدر','خيبر','تيماء','دومة الجندل','البكيرية','المذنب','البدائع','نيوم'] },
+      { title: 'دول أوروبية', dict: ['سويسرا','النمسا','فرنسا','ألمانيا','إيطاليا','إسبانيا','البرتغال','بريطانيا','المملكة المتحدة','إنجلترا','اسكتلندا','هولندا','بلجيكا','السويد','النرويج','فنلندا','الدنمارك','بولندا','اليونان','تركيا','كرواتيا','سلوفينيا','التشيك','المجر','هنغاريا','رومانيا','بلغاريا','أيرلندا','آيسلندا','أوكرانيا','روسيا','صربيا','البوسنة','البوسنة والهرسك','ألبانيا','سلوفاكيا','لوكسمبورغ','مالطا','قبرص','إستونيا','لاتفيا','ليتوانيا','موناكو','أندورا','ليختنشتاين','سان مارينو','الفاتيكان','الجبل الأسود','مونتينيغرو','مقدونيا','مولدوفا','بيلاروسيا','جورجيا','أرمينيا','أذربيجان'] },
+      { title: 'عواصم أوروبية', dict: ['لندن','باريس','برلين','روما','مدريد','لشبونة','أمستردام','بروكسل','برن','فيينا','ستوكهولم','أوسلو','هلسنكي','كوبنهاغن','كوبنهاجن','وارسو','أثينا','براغ','بودابست','بوخارست','صوفيا','دبلن','ريكيافيك','كييف','موسكو','بلغراد','زغرب','ليوبليانا','سراييفو','تيرانا','براتيسلافا','لوكسمبورغ','فاليتا','نيقوسيا','تالين','ريغا','فيلنيوس','موناكو','أنقرة','بودغوريتسا','سكوبيه','كيشيناو','مينسك'] },
+      { title: 'عواصم عربية', dict: ['الرياض','القاهرة','أبوظبي','أبو ظبي','الدوحة','المنامة','مسقط','الكويت','عمان','دمشق','بيروت','بغداد','صنعاء','عدن','الخرطوم','طرابلس','تونس','الجزائر','الرباط','نواكشوط','مقديشو','جيبوتي','القدس','رام الله','موروني'] },
+      { title: 'فواكه', dict: ['تفاح','موز','برتقال','عنب','فراولة','مانجو','مانجا','بطيخ','حبحب','جح','شمام','خربز','كيوي','أناناس','رمان','خوخ','دراق','مشمش','كمثرى','إجاص','تين','تمر','رطب','بلح','كرز','توت','ليمون','جوافة','أفوكادو','بابايا','نكتارين','يوسفي','أفندي','مندرين','جريب فروت','بوملي','برقوق','بخارى','سفرجل','كاكا','ليتشي','جوز الهند','نارجيل','قشطة','توت بري','توت أزرق','زبيب','عناب','تين شوكي','برشومي'] },
+      { title: 'أكلات سعودية وخليجية', dict: ['كبسة','مندي','مضبي','مظبي','مضغوط','حنيذ','جريش','قرصان','مرقوق','سليق','مطبق','معصوب','عريكة','هريس','مجبوس','مقلوبة','كليجا','حنيني','مراصيع','مصابيب','ثريد','تشريب','مفطح','مشبوس','لقيمات','قوزي','بخاري','زربيان','صيادية','مطازيز','عصيدة','فتة','مدفون','مثلوثة','دغابيس','خبز ملة','خمير','بلاليط','محموص','فول','تميس','شكشوكة','كبدة','مقلقل','سمبوسة','كنافة','بسبوسة','خبيصة','ساقو','قشد','محلى'] },
+      { title: 'حيوانات مفترسة', dict: ['أسد','نمر','فهد','ذئب','دب','تمساح','قرش','ضبع','ثعلب','صقر','نسر','عقاب','أفعى','ثعبان','حية','كوبرا','وشق','جاكوار','بوما','أسد الجبل','كومودو','بومة','غرير','حوت قاتل','أوركا','شاهين','باشق','حدأة','ابن آوى','كلب بري','نمس','قط بري','عقرب','عنكبوت','بيرانا'] },
+      { title: 'أندية كرة قدم عالمية وعربية', dict: ['الهلال','النصر','الاتحاد','الأهلي','الشباب','الاتفاق','التعاون','الفتح','الرائد','الفيحاء','ضمك','أبها','الخليج','الوحدة','القادسية','نيوم','العروبة','الأخدود','الرياض','ريال مدريد','برشلونة','أتلتيكو مدريد','إشبيلية','فالنسيا','ليفربول','أرسنال','تشيلسي','مانشستر سيتي','مانشستر يونايتد','توتنهام','نيوكاسل','أستون فيلا','بايرن ميونخ','بوروسيا دورتموند','ليفركوزن','لايبزيغ','باريس سان جيرمان','باريس','مرسيليا','ليون','موناكو','يوفنتوس','ميلان','إنتر','إنتر ميلان','نابولي','روما','لاتسيو','فيورنتينا','أتالانتا','الزمالك','بيراميدز','السد','الدحيل','العين','شباب الأهلي','الوصل','الشارقة','الترجي','الوداد','الرجاء','شباب بلوزداد','مولودية الجزائر','الوحدات','الفيصلي','أياكس','بورتو','بنفيكا','سبورتينغ','سلتيك','غلطة سراي','فنربخشة'] },
+      { title: 'ألوان', dict: ['أحمر','أزرق','أخضر','أصفر','أسود','أبيض','بنفسجي','موف','برتقالي','وردي','زهري','بمبي','بني','رمادي','رصاصي','سماوي','ذهبي','فضي','كحلي','نيلي','بيج','عنابي','خمري','عودي','فيروزي','زيتوني','تركواز','ليموني','كركمي','كموني','فوشي','فوشيا','مشمشي','خوخي','كستنائي','نحاسي','برونزي','لؤلؤي','عاجي','سكري','كاكي','جيشي','بحري','قرمزي','أرجواني'] }
     ];
 
     /* Sound Engine */
@@ -2628,6 +2641,8 @@
       localGeoDraftPin: null,
       localBidInputVal: 4,
       isPollingRoom: false,
+      qTimerKey: null,
+      qLocalDeadline: 0,
       geoTimerKey: null,
       geoLocalDeadline: 0,
       bluffTimerKey: null,
@@ -2635,7 +2650,9 @@
       bidTimerKey: null,
       bidLocalDeadline: 0,
       lastBluffRenderKey: null,
-      lastBidRenderKey: null
+      lastBidRenderKey: null,
+      stageTransitionOpen: false,
+      shownTransitionStage: 1
     };
 
     function totalScore(team) {
@@ -2990,6 +3007,13 @@
         state.geoTimerKey = null;
         state.bluffTimerKey = null;
         state.bidTimerKey = null;
+        if (state.stage >= 2 && state.shownTransitionStage !== state.stage) {
+          showStageTransitionModal(state.stage);
+        } else if (state.stage === 1) {
+          state.shownTransitionStage = 1;
+          state.stageTransitionOpen = false;
+          $('stageTransitionModal').classList.remove('open');
+        }
       }
 
       renderTournamentUI();
@@ -3043,6 +3067,41 @@
     /* ============================================================
        Master UI Renderer across All 5 Stages
        ============================================================ */
+    const STAGE_INFO = {
+      2: { icon: '🌍', badge: 'المرحلة 2 من 4', title: 'لعبة جيو جيسر 3D', desc: 'شاهد الصورة، لفّ الكرة الأرضية وقرّب، وحط نقطتك خلال دقيقة (جولتان).' },
+      3: { icon: '🎭', badge: 'المرحلة 3 من 4', title: 'لعبة صح ولا خدعة', desc: 'اكتب كذبة مقنعة تخدع خصمك واكتشف الجواب الصحيح خلال دقيقة (جولتان).' },
+      4: { icon: '⏱️', badge: 'المرحلة 4 من 4', title: 'لعبة تحدي الثلاثين ثانية', desc: 'زايد على عدد الإجابات واضغط «ورّنا!» لتحدي خصمك خلال 30 ثانية (جولتان).' },
+      5: { icon: '🏆', badge: 'نهاية البطولة', title: 'الليدربورد النهائي', desc: 'انتهت جميع الألعاب الأربع — لنشاهد من فاز بأعلى نقاط في البطولة!' }
+    };
+
+    function showStageTransitionModal(stageNum) {
+      const info = STAGE_INFO[stageNum];
+      if (!info) return;
+      state.stageTransitionOpen = true;
+      state.shownTransitionStage = stageNum;
+      stopGeoTimer();
+      stopBluffTimer();
+      $('transStageIcon').textContent = info.icon;
+      $('transStageBadge').textContent = info.badge;
+      $('transStageTitle').textContent = info.title;
+      $('transStageDesc').textContent = info.desc;
+      $('stageTransitionModal').classList.add('open');
+    }
+
+    $('transStageOkBtn').addEventListener('click', () => {
+      sfx.click();
+      state.stageTransitionOpen = false;
+      $('stageTransitionModal').classList.remove('open');
+      // Start fresh timers now that the player confirmed "حسناً"
+      state.geoTimerKey = null;
+      state.bluffTimerKey = null;
+      if (state.stage === 2) syncGeoTimer();
+      else if (state.stage === 3) {
+        state.lastBluffRenderKey = null;
+        renderStage3Bluff();
+      }
+    });
+
     function renderTournamentUI() {
       sanitizeRoomObjects();
       $('blueAvatar').src = state.players.blue.avatarSrc;
@@ -3249,7 +3308,7 @@
       cell.qIndex++;
       const opts = rawQ.opts.map((text, idx) => ({ text, isCorrect: idx === rawQ.a, eliminated: false }));
       for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-      state.activeQuestion = { cellId, letter: cell.letter, q: rawQ.q, opts, responder: state.turn, isSteal: false, locked: false, deadline: Date.now() + 15000, feedback: '', feedbackType: '' };
+      state.activeQuestion = { cellId, letter: cell.letter, q: rawQ.q, opts, responder: state.turn, isSteal: false, locked: false, deadline: Date.now() + 60000, feedback: '', feedbackType: '' };
       renderTournamentUI();
       pushRoomState();
     }
@@ -3307,7 +3366,7 @@
           state.transitionTimer = setTimeout(() => {
             chosen.eliminated = true; delete chosen.mark;
             aq.isSteal = true; aq.responder = other; aq.locked = false;
-            aq.deadline = Date.now() + 15000; aq.feedback = ''; aq.feedbackType = '';
+            aq.deadline = Date.now() + 60000; aq.feedback = ''; aq.feedbackType = '';
             renderTournamentUI(); pushRoomState();
           }, 1050);
         } else {
@@ -3325,17 +3384,21 @@
     function stopQuestionTimer() { clearInterval(state.questionTimerInterval); state.questionTimerInterval = null; state.lastTickSecond = null; }
     function syncQuestionTimer() {
       const aq = state.activeQuestion;
-      if (state.stage !== 1 || !aq || aq.locked || state.s1Winner) { stopQuestionTimer(); return; }
-      if (!aq.deadline) aq.deadline = Date.now() + 15000;
+      if (state.stage !== 1 || !aq || aq.locked || state.s1Winner) { stopQuestionTimer(); state.qTimerKey = null; return; }
+      const qKey = `${aq.cellId}_${aq.responder}_${aq.isSteal ? 1 : 0}`;
+      if (state.qTimerKey !== qKey) {
+        state.qTimerKey = qKey;
+        state.qLocalDeadline = Date.now() + 60000;
+      }
       const tick = () => {
         const cur = state.activeQuestion;
         if (state.stage !== 1 || !cur || cur.locked || state.s1Winner) { stopQuestionTimer(); return; }
-        const rem = Math.max(0, (cur.deadline || 0) - Date.now());
+        const rem = Math.max(0, state.qLocalDeadline - Date.now());
         const secs = Math.ceil(rem / 1000);
         $('qTimerPill').textContent = `⏱️ ${secs} ث`;
-        $('qTimerFill').style.width = ((rem / 15000) * 100).toFixed(1) + '%';
-        $('qTimerPill').className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 7 ? ' warn' : '');
-        $('qTimerFill').className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 7 ? ' warn' : '');
+        $('qTimerFill').style.width = ((rem / 60000) * 100).toFixed(1) + '%';
+        $('qTimerPill').className = 'q-timer-pill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
+        $('qTimerFill').className = 'q-timer-fill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
         if (secs > 0 && secs <= 5 && state.lastTickSecond !== secs) { state.lastTickSecond = secs; sfx.tick(); }
         if (rem <= 0) { stopQuestionTimer(); handleHexTimeout(); }
       };
@@ -3358,7 +3421,7 @@
         state.transitionTimer = setTimeout(() => {
           if (elim) elim.eliminated = true;
           aq.isSteal = true; aq.responder = other; aq.locked = false;
-          aq.deadline = Date.now() + 15000; aq.feedback = ''; aq.feedbackType = '';
+          aq.deadline = Date.now() + 60000; aq.feedback = ''; aq.feedbackType = '';
           renderTournamentUI(); pushRoomState();
         }, 1050);
       } else {
@@ -3479,6 +3542,7 @@
         revealed: false,
         localTurn: 'blue'
       };
+      showStageTransitionModal(2);
       renderTournamentUI();
       pushRoomState();
     }
@@ -3630,8 +3694,8 @@
       // Soft outer atmospheric sky-blue halo
       if (globeScale < Math.max(w, h) * 1.1) {
         const halo = ctx.createRadialGradient(cx, cy, globeScale * 0.92, cx, cy, globeScale * 1.14);
-        halo.addColorStop(0, 'rgba(59, 130, 246, 0.34)');
-        halo.addColorStop(0.55, 'rgba(96, 165, 250, 0.14)');
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.36)');
+        halo.addColorStop(0.55, 'rgba(125, 211, 252, 0.16)');
         halo.addColorStop(1, 'rgba(96, 165, 250, 0)');
         ctx.beginPath();
         ctx.arc(cx, cy, globeScale * 1.14, 0, Math.PI * 2);
@@ -3639,14 +3703,14 @@
         ctx.fill();
       }
 
-      // Vibrant Blue 3D Ocean Sphere
+      // Bright Sky-Blue (سماوي) 3D Ocean Sphere
       const oceanGrad = ctx.createRadialGradient(
         cx - globeScale * 0.28, cy - globeScale * 0.28, globeScale * 0.08,
         cx, cy, globeScale * 1.04
       );
-      oceanGrad.addColorStop(0, '#60A5FA');
-      oceanGrad.addColorStop(0.48, '#2563EB');
-      oceanGrad.addColorStop(1, '#1E40AF');
+      oceanGrad.addColorStop(0, '#BAE6FD');
+      oceanGrad.addColorStop(0.42, '#38BDF8');
+      oceanGrad.addColorStop(1, '#0EA5E9');
 
       ctx.beginPath();
       path({ type: 'Sphere' });
@@ -3656,7 +3720,7 @@
       // Subtle White Graticule Grid
       ctx.beginPath();
       path(d3.geoGraticule10());
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
       ctx.lineWidth = 0.7;
       ctx.stroke();
 
@@ -3667,7 +3731,7 @@
         path(worldLandGeo);
         ctx.fillStyle = '#FFFFFF';
         ctx.fill();
-        ctx.strokeStyle = zoomFactor > 2.2 ? '#3B82F6' : '#60A5FA';
+        ctx.strokeStyle = zoomFactor > 2.2 ? '#0284C7' : '#38BDF8';
         ctx.lineWidth = Math.min(1.4, 0.65 + zoomFactor * 0.12);
         ctx.stroke();
       }
@@ -3737,32 +3801,60 @@
       }
     }
 
-    function commitGeoPin(isTimeout = false) {
+    async function commitGeoPin(isTimeout = false) {
       const g = state.geo;
       if (!g || g.revealed) return;
       const activeT = state.mode === 'online' ? state.myTeam : g.localTurn;
       if (g.pins[activeT]) return;
 
-      stopGeoTimer();
+      let chosenPin = null;
       if (state.localGeoDraftPin) {
         sfx.correct();
-        g.pins[activeT] = { ...state.localGeoDraftPin };
+        chosenPin = { ...state.localGeoDraftPin };
       } else if (isTimeout) {
         sfx.wrong();
-        g.pins[activeT] = { timeout: true };
+        chosenPin = { timeout: true };
       } else {
         return;
       }
+
+      stopGeoTimer();
+      g.pins[activeT] = chosenPin;
       state.localGeoDraftPin = null;
 
-      if (state.mode === 'local' && g.localTurn === 'blue') {
-        g.localTurn = 'red';
-        state.geoTimerKey = null;
+      if (state.mode === 'local') {
+        if (g.localTurn === 'blue') {
+          g.localTurn = 'red';
+          state.geoTimerKey = null;
+          renderTournamentUI();
+          return;
+        }
+        if (g.pins.blue && g.pins.red) {
+          g.revealed = true;
+          const loc = GEO_LOCATIONS[g.locIdx];
+          const calcGeoPts = p => (p && !p.timeout && p.lat !== undefined)
+            ? Math.round(500 * Math.exp(-haversineKm(p.lat, p.lon, loc.lat, loc.lon) / 2200))
+            : 0;
+          state.scores.blue.s2 += calcGeoPts(g.pins.blue);
+          state.scores.red.s2 += calcGeoPts(g.pins.red);
+          sfx.win();
+        }
         renderTournamentUI();
         return;
       }
 
-      if (g.pins.blue && g.pins.red) {
+      // Online mode: atomically write only our team's pin first, then merge both pins from Firebase!
+      renderTournamentUI();
+      try {
+        await fbRequest(`huroof_rooms/${state.roomId}/geo/pins/${activeT}`, 'PUT', chosenPin);
+        const latestPins = await fbRequest(`huroof_rooms/${state.roomId}/geo/pins`, 'GET');
+        if (latestPins && typeof latestPins === 'object') {
+          if (latestPins.blue) g.pins.blue = latestPins.blue;
+          if (latestPins.red) g.pins.red = latestPins.red;
+        }
+      } catch (e) {}
+
+      if (g.pins.blue && g.pins.red && !g.revealed) {
         g.revealed = true;
         const loc = GEO_LOCATIONS[g.locIdx];
         const calcGeoPts = p => (p && !p.timeout && p.lat !== undefined)
@@ -3771,9 +3863,12 @@
         state.scores.blue.s2 += calcGeoPts(g.pins.blue);
         state.scores.red.s2 += calcGeoPts(g.pins.red);
         sfx.win();
+        renderTournamentUI();
+        pushRoomState();
+      } else {
+        // Update room timestamp so opponent poll picks up our pin immediately
+        try { await fbRequest(`huroof_rooms/${state.roomId}/updatedAt`, 'PUT', Date.now()); } catch (e) {}
       }
-      renderTournamentUI();
-      pushRoomState();
     }
 
     function syncGeoTimer() {
@@ -3781,7 +3876,7 @@
       const wrap = $('geoTimerWrap');
       if (!g || state.stage !== 2) { stopGeoTimer(); return; }
       const activeT = state.mode === 'online' ? state.myTeam : g.localTurn;
-      if (g.revealed || g.pins[activeT]) {
+      if (state.stageTransitionOpen || g.revealed || g.pins[activeT]) {
         stopGeoTimer();
         if (wrap) wrap.style.display = 'none';
         return;
@@ -3791,7 +3886,7 @@
       const key = `${g.round}_${g.locIdx}_${activeT}`;
       if (state.geoTimerKey !== key) {
         state.geoTimerKey = key;
-        state.geoLocalDeadline = Date.now() + 15000;
+        state.geoLocalDeadline = Date.now() + 60000;
       }
 
       const tickGeo = () => {
@@ -3804,9 +3899,9 @@
         const pill = $('geoTimerPill'), fill = $('geoTimerFill');
         if (pill && fill) {
           pill.textContent = `⏱️ ${secs} ث`;
-          fill.style.width = ((rem / 15000) * 100).toFixed(1) + '%';
-          pill.className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
-          fill.className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+          fill.style.width = ((rem / 60000) * 100).toFixed(1) + '%';
+          pill.className = 'q-timer-pill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
+          fill.className = 'q-timer-fill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
         }
         if (rem <= 0) {
           commitGeoPin(true);
@@ -3884,8 +3979,8 @@
       }
 
       $('geoStatusText').textContent = state.mode === 'local'
-        ? `دور ${state.players[activeT].name}: معك 15 ثانية تلف الكرة وتحط نقطتك!`
-        : 'معك 15 ثانية! لفّ الكرة وقرّب واضغط على الدولة اللي تتوقعها';
+        ? `دور ${state.players[activeT].name}: معك دقيقة كاملة (60 ثانية) تلف الكرة وتحط نقطتك!`
+        : 'معك دقيقة كاملة! لفّ الكرة وقرّب واضغط على الدولة اللي تتوقعها';
 
       box.innerHTML = `<button class="btn-primary" id="confirmGeoPinBtn" ${state.localGeoDraftPin ? '' : 'disabled'}>${state.localGeoDraftPin ? '📍 تأكيد النقطة المختارة' : 'اضغط على الكرة الأرضية لوضع نقطتك أولاً'}</button>`;
       $('confirmGeoPinBtn').addEventListener('click', () => commitGeoPin(false));
@@ -3974,6 +4069,7 @@
         roundPts: { blue: 0, red: 0 },
         roundsWon: { blue: 0, red: 0 }
       };
+      showStageTransitionModal(3);
       renderTournamentUI();
       pushRoomState();
     }
@@ -4038,11 +4134,11 @@
 
     function startBluffPhaseTimer(phase, activeActor) {
       const b = state.bluff;
-      if (!b || state.stage !== 3) { stopBluffTimer(); return; }
+      if (!b || state.stage !== 3 || state.stageTransitionOpen) { stopBluffTimer(); return; }
       const key = `${b.round}_${b.half}_${phase}_${state.localCurtainDismissed ? 1 : 0}`;
       if (state.bluffTimerKey !== key) {
         state.bluffTimerKey = key;
-        state.bluffLocalDeadline = Date.now() + 15000;
+        state.bluffLocalDeadline = Date.now() + 60000;
       }
       const isMyAction = state.mode === 'local' || state.myTeam === activeActor;
 
@@ -4056,9 +4152,9 @@
         const pill = $('bluffTimerPill'), fill = $('bluffTimerFill');
         if (pill && fill) {
           pill.textContent = `⏱️ ${secs} ث`;
-          fill.style.width = ((rem / 15000) * 100).toFixed(1) + '%';
-          pill.className = 'q-timer-pill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
-          fill.className = 'q-timer-fill' + (secs <= 4 ? ' danger' : secs <= 8 ? ' warn' : '');
+          fill.style.width = ((rem / 60000) * 100).toFixed(1) + '%';
+          pill.className = 'q-timer-pill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
+          fill.className = 'q-timer-fill' + (secs <= 7 ? ' danger' : secs <= 15 ? ' warn' : '');
         }
         if (rem <= 0 && isMyAction) {
           stopBluffTimer();
@@ -4094,14 +4190,14 @@
 
       const timerHtml = `
         <div class="q-timer-wrap">
-          <div class="q-timer-row"><span>الوقت المتبقي</span><span class="q-timer-pill" id="bluffTimerPill">⏱️ 15 ث</span></div>
+          <div class="q-timer-row"><span>الوقت المتبقي</span><span class="q-timer-pill" id="bluffTimerPill">⏱️ 60 ث</span></div>
           <div class="q-timer-track"><div class="q-timer-fill" id="bluffTimerFill"></div></div>
         </div>
       `;
 
       if (b.phase === 'write') {
         const isWriter = state.mode === 'local' || state.myTeam === b.writer;
-        $('bluffStatusText').textContent = `🎭 دور ${state.players[b.writer].name} يكتب كذبة خلال 15 ثانية!`;
+        $('bluffStatusText').textContent = `🎭 دور ${state.players[b.writer].name} يكتب كذبة خلال دقيقة (60 ثانية)!`;
 
         if (!isWriter) {
           box.innerHTML = `
@@ -4109,7 +4205,7 @@
             <div class="q-empty">
               <div class="q-empty-icon">🤫</div>
               <h3>بانتظار خدعة ${state.players[b.writer].name}...</h3>
-              <p>خصمك الآن يكتب جواب كذب خلال 15 ثانية عشان يخدعك، استعد!</p>
+              <p>خصمك الآن يكتب جواب كذب خلال دقيقة عشان يخدعك، استعد!</p>
             </div>`;
           startBluffPhaseTimer('write', b.writer);
           return;
@@ -4166,7 +4262,7 @@
 
       if (b.phase === 'guess') {
         const isGuesser = state.mode === 'local' || state.myTeam === b.guesser;
-        $('bluffStatusText').textContent = `🤔 دور ${state.players[b.guesser].name} يختار خلال 15 ثانية!`;
+        $('bluffStatusText').textContent = `🤔 دور ${state.players[b.guesser].name} يختار خلال دقيقة (60 ثانية)!`;
 
         if (!isGuesser) {
           // Writer watches the exact 4 options while guesser chooses!
@@ -4238,6 +4334,7 @@
           <button class="btn-primary" id="bluffNextHalfBtn">${b.half === 1 ? '🔄 تبادل الأدوار الآن' : '📊 عرض نتيجة الجولة'}</button>
         `;
         $('bluffNextHalfBtn').addEventListener('click', () => {
+          if (b.phase !== 'halfResult') return;
           sfx.click();
           if (b.half === 1) {
             b.half = 2;
@@ -4310,13 +4407,28 @@
        STAGE 4: 30-SECOND BIDDING CHALLENGE (2 Rounds • Firebase-Safe • Zero Focus Loss)
        ============================================================ */
     function fuzzyMatchesEntry(inputNorm, dictList) {
+      const inpCompact = inputNorm.replace(/\s+/g, '');
+      if (inpCompact.length < 2) return null;
+      let bestMatch = null;
+      let bestScore = Infinity;
       for (const word of dictList) {
         const wNorm = normArabic(word);
-        if (inputNorm === wNorm) return word;
-        const maxDist = wNorm.length <= 4 ? 1 : 2;
-        if (levenshtein(inputNorm, wNorm) <= maxDist) return word;
+        const wCompact = wNorm.replace(/\s+/g, '');
+        if (inputNorm === wNorm || inpCompact === wCompact) return word;
+        // Require realistic length similarity so random short gibberish never matches
+        const lenDiff = Math.abs(inpCompact.length - wCompact.length);
+        if (lenDiff > 2) continue;
+        // Forgive 1 typo/missing letter for words of length 3..5, and up to 2 for length >= 6
+        const maxDist = wCompact.length <= 2 ? 0 : (wCompact.length <= 5 ? 1 : 2);
+        const dist = levenshtein(inpCompact, wCompact);
+        if (dist <= maxDist && dist / Math.max(inpCompact.length, wCompact.length) <= 0.34) {
+          if (dist < bestScore) {
+            bestScore = dist;
+            bestMatch = word;
+          }
+        }
       }
-      return null;
+      return bestMatch;
     }
 
     function initStage4Bid() {
@@ -4340,6 +4452,7 @@
         winner: null,
         msg: ''
       };
+      showStageTransitionModal(4);
       renderTournamentUI();
       pushRoomState();
     }
@@ -4484,9 +4597,16 @@
             const norm = normArabic(raw);
             if (norm.length < 2) { $('bidAnsErr').textContent = 'اكتب كلمة واضحة!'; return; }
             const matchedCanonical = fuzzyMatchesEntry(norm, cat.dict);
-            const key = matchedCanonical ? normArabic(matchedCanonical) : norm;
+            if (!matchedCanonical) {
+              sfx.wrong();
+              $('bidAnsErr').textContent = `❌ «${raw}» ليست إجابة صحيحة لتصنيف «${cat.title}»! اكتب إجابة حقيقية.`;
+              inp.value = '';
+              inp.focus();
+              return;
+            }
+            const key = normArabic(matchedCanonical);
 
-            const isDup = state.bid.normUsed.some(u => u === key || levenshtein(u, key) <= 1);
+            const isDup = state.bid.normUsed.some(u => u === key);
             if (isDup) {
               sfx.wrong();
               $('bidAnsErr').textContent = 'ذكرت هذي الإجابة قبل شوي!';
@@ -4496,7 +4616,7 @@
             }
 
             sfx.correct();
-            state.bid.answers.push(matchedCanonical || raw);
+            state.bid.answers.push(matchedCanonical);
             state.bid.normUsed.push(key);
             inp.value = '';
             $('bidAnsErr').textContent = '';
@@ -4568,6 +4688,7 @@
             pushRoomState();
           } else {
             state.stage = 5;
+            showStageTransitionModal(5);
             sfx.win();
             const champ = totalScore('blue') >= totalScore('red') ? 'blue' : 'red';
             launchConfetti(champ);
@@ -4633,9 +4754,26 @@
       `;
     }
 
+    function resetAllTimersAndModals() {
+      stopQuestionTimer();
+      stopGeoTimer();
+      stopBluffTimer();
+      stopBidTimer();
+      stopConfetti();
+      state.stageTransitionOpen = false;
+      state.shownTransitionStage = 1;
+      state.qTimerKey = null;
+      state.geoTimerKey = null;
+      state.bluffTimerKey = null;
+      state.bidTimerKey = null;
+      state.lastBluffRenderKey = null;
+      state.lastBidRenderKey = null;
+      $('stageTransitionModal').classList.remove('open');
+    }
+
     $('playAgainTourneyBtn').addEventListener('click', () => {
       sfx.click();
-      stopConfetti();
+      resetAllTimersAndModals();
       const fresh = createInitialTournamentPayload(state.roomId, state.players.blue, state.players.red);
       applyRoomState(fresh);
       pushRoomState();
@@ -4643,7 +4781,7 @@
 
     $('newOpponentBtn').addEventListener('click', () => {
       sfx.click();
-      stopConfetti();
+      resetAllTimersAndModals();
       stopOnlinePolling();
       if (state.mode === 'online') startRealOnlineSearch();
       else showScreen('screenLobby');
@@ -4652,9 +4790,7 @@
     $('backLobbyBtn').addEventListener('click', () => {
       sfx.click();
       stopOnlinePolling();
-      stopQuestionTimer();
-      stopBidTimer();
-      stopConfetti();
+      resetAllTimersAndModals();
       showScreen('screenLobby');
     });
 
